@@ -1,0 +1,21 @@
+{
+  "name": "Y2Q",
+  "siteUrl": "https://luizcaldart-bit.github.io/y2q/",
+  "repoUrl": "https://github.com/luizcaldart-bit/y2q",
+  "factsUntil": "2026-12-01",
+  "analytics": {
+    "provider": "none",
+    "goatcounterCode": ""
+  },
+  "lookups": {
+    "bitcoin": [
+      { "name": "mempool.space", "url": "https://mempool.space/api/address/{address}" },
+      { "name": "Blockstream", "url": "https://blockstream.info/api/address/{address}" }
+    ],
+    "ethereum": [
+      { "name": "PublicNode", "url": "https://ethereum-rpc.publicnode.com" },
+      { "name": "LlamaNodes", "url": "https://eth.llamarpc.com" },
+      { "name": "1RPC", "url": "https://1rpc.io/eth" }
+    ]
+  }
+}

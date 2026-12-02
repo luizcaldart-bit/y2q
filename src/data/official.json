@@ -1,0 +1,20 @@
+{
+  "updated": "2026-12-02",
+  "channels": [
+    { "id": "site", "label": { "pt": "Site", "en": "Website" }, "url": "https://luizcaldart-bit.github.io/y2q/" },
+    { "id": "github", "label": { "pt": "Código no GitHub", "en": "Code on GitHub" }, "url": "https://github.com/luizcaldart-bit/y2q" },
+    { "id": "x", "label": { "pt": "Conta no X", "en": "X account" }, "url": "" }
+  ],
+  "token": {
+    "status": "none",
+    "name": "Y2Q",
+    "ticker": "Y2Q",
+    "chain": "Solana",
+    "platform": "pump.fun",
+    "contract": "",
+    "launchedAt": "",
+    "creatorBuy": { "wallet": "", "amountSol": null },
+    "feeWallet": "",
+    "reports": []
+  }
+}

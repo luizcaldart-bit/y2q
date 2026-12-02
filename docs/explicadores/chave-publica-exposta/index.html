@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Chave pública exposta: o que é e como checar o seu endereço · Y2Q</title>
+<meta name="description" content="Quando a chave pública de uma carteira fica à vista, e por que isso importa para o risco quântico.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/explicadores/chave-publica-exposta/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/explicadores/chave-publica-exposta/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/explainers/exposed-public-key/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/explicadores/chave-publica-exposta/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="Chave pública exposta: o que é e como checar o seu endereço · Y2Q">
+<meta property="og:description" content="Quando a chave pública de uma carteira fica à vista, e por que isso importa para o risco quântico.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../../" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Principal">
+<ul>
+<li><a href="../../#checker">Verificador</a></li>
+<li><a href="../../#deadlines">Prazos</a></li>
+<li><a href="../../#signals">Sinais</a></li>
+<li><a href="../../explicadores/">Explicadores</a></li>
+<li><a href="../../sobre/">Sobre</a></li>
+</ul>
+</nav>
+<a class="lang" href="../../en/explainers/exposed-public-key/" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<div class="wrap wrap--text">
+<header class="article__head">
+<p class="article__kicker">Explicador 2</p>
+<h1 class="article__title">Chave pública exposta: o que é e como checar o seu endereço</h1>
+<p class="article__summary">Quando a chave pública de uma carteira fica à vista, e por que isso importa para o risco quântico.</p>
+<p class="article__meta">Atualizado em <time datetime="2026-12-02">02/12/2026</time> · Fatos até <time datetime="2026-12-01">01/12/2026</time></p>
+</header>
+<div class="prose">
+<p>Uma carteira tem uma chave privada, que assina as operações e é secreta, e uma chave pública, que serve para conferir a assinatura e pode ficar à vista. Dizemos que um endereço está <strong>exposto</strong> quando a chave pública dele já aparece na blockchain. Um computador quântico grande poderia derivar a chave privada a partir da pública. Isso não significa que alguém possa fazer isso hoje.</p>
+<h2 id="quando-a-chave-publica-fica-a-vista">Quando a chave pública fica à vista</h2>
+<div class="table"><table><thead><tr><th scope="col">Rede</th><th scope="col">Quando a chave pública fica visível</th><th scope="col">Como o Y2Q checa</th></tr></thead><tbody><tr><th scope="row" data-label="Rede">Bitcoin, endereços que começam com 1, 3 ou bc1q</th><td data-label="Quando a chave pública fica visível">Só depois do primeiro gasto</td><td data-label="Como o Y2Q checa">Histórico de gastos do endereço, num explorador de blocos público</td></tr><tr><th scope="row" data-label="Rede">Bitcoin, endereços Taproot (bc1p)</th><td data-label="Quando a chave pública fica visível">Desde a criação</td><td data-label="Como o Y2Q checa">Sem consulta: a regra vale para todo endereço desse tipo</td></tr><tr><th scope="row" data-label="Rede">Ethereum</th><td data-label="Quando a chave pública fica visível">Depois da primeira transação enviada pela conta</td><td data-label="Como o Y2Q checa">Número de transações enviadas (nonce), num nó público: maior que zero significa exposta</td></tr><tr><th scope="row" data-label="Rede">Solana</th><td data-label="Quando a chave pública fica visível">Sempre: o endereço é a própria chave pública</td><td data-label="Como o Y2Q checa">Sem consulta</td></tr></tbody></table></div>
+<p>Nas redes que usam um hash da chave no endereço, como o Bitcoin legado, a chave só aparece quando o dono gasta. Por isso um endereço que só recebeu moedas continua com a chave oculta. Na Ethereum, toda conta comum que já enviou uma transação revelou sua chave pública, segundo o <a href="https://pq.ethereum.org/" rel="noopener noreferrer">pq.ethereum.org</a>.</p>
+<h2 id="quanto-bitcoin-esta-exposto">Quanto bitcoin está exposto</h2>
+<p>Depende da definição. A Glassnode conta 1,92 milhão de BTC estruturalmente expostos (9,6% da oferta) e 4,12 milhões operacionalmente expostos (20,6%), segundo o <a href="https://cointelegraph.com/news/nearly-10-bitcoin-supply-structurally-unsafe-quantum-breakthrough-glassnode" rel="noopener noreferrer">Cointelegraph</a>. Outras contas chegam a 6,4 a 6,9 milhões de BTC, segundo a <a href="https://www.fxstreet.com/cryptocurrencies/news/the-estimates-keep-falling-why-bitcoins-quantum-countdown-is-accelerating-202610221331" rel="noopener noreferrer">FXStreet</a>.</p>
+<h2 id="o-que-o-resultado-do-verificador-nao-diz">O que o resultado do verificador não diz</h2>
+<ul><li><strong>Exposta não é roubada.</strong> Ninguém tem hoje um computador quântico capaz de usar a chave pública. O resultado mostra uma condição técnica, não um ataque.</li><li><strong>Oculta não é segura para sempre.</strong> Quando o dono gastar, a chave aparece. Um computador rápido o bastante poderia tentar atacar a transação enquanto ela espera na fila pública da rede.</li><li><strong>Só olhamos a rede principal da Ethereum.</strong> Se o mesmo endereço já enviou transações em outra rede compatível, como Polygon ou Base, a chave também está à vista, e o verificador não vê isso.</li><li><strong>Contratos inteligentes não têm chave própria.</strong> Se o endereço for um contrato, o risco depende de quem o controla.</li><li><strong>Endereço vazio.</strong> Quando o endereço está sem saldo, não há o que proteger nele, mesmo que a chave esteja exposta.</li></ul>
+<h2 id="o-que-da-para-fazer-hoje">O que dá para fazer hoje</h2>
+<p>Nenhuma rede grande tem proteção pós-quântica pronta para o usuário comum (veja o <a href="../como-as-redes-planejam-migrar/">explicador 6</a>). Uma prática comum é não reutilizar endereços de Bitcoin, porque cada gasto expõe a chave do endereço usado. Fora isso, acompanhe os anúncios oficiais da sua rede. Não há urgência que justifique mover dinheiro por causa de um aviso na internet, e quem pede sua frase de recuperação em nome de uma &quot;atualização quântica&quot; está aplicando um golpe.</p>
+<h2 id="privacidade">Privacidade</h2>
+<p>O Y2Q nunca pede chave privada nem frase de recuperação, só o endereço público. A consulta passa por serviços públicos de terceiros, descritos na <a href="../../privacidade/">página de privacidade</a>.</p>
+<h2 id="fontes">Fontes</h2>
+<ul><li><a href="https://pq.ethereum.org/" rel="noopener noreferrer">pq.ethereum.org, roteiro pós-quântico da Ethereum Foundation</a></li><li><a href="https://cointelegraph.com/news/nearly-10-bitcoin-supply-structurally-unsafe-quantum-breakthrough-glassnode" rel="noopener noreferrer">Cointelegraph, estimativa da Glassnode sobre bitcoin exposto</a></li><li><a href="https://www.fxstreet.com/cryptocurrencies/news/the-estimates-keep-falling-why-bitcoins-quantum-countdown-is-accelerating-202610221331" rel="noopener noreferrer">FXStreet, outras estimativas de bitcoin exposto</a></li><li><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" rel="noopener noreferrer">BIP-360, nova saída do Bitcoin sem caminho de chave (rascunho)</a></li></ul>
+</div>
+</div>
+</article>
+<nav class="pager wrap wrap--text" aria-label="Oito explicadores curtos">
+<ul>
+<li class="pager__prev"><a href="../../explicadores/o-que-a-anthropic-publicou/" rel="prev"><span>Explicador anterior</span>O que a Anthropic publicou em 30/11/2026, e o que isso não significa</a></li>
+<li class="pager__next"><a href="../../explicadores/por-que-um-computador-quantico-ameaca-carteiras/" rel="next"><span>Próximo explicador</span>Por que um computador quântico grande ameaça as assinaturas das carteiras</a></li>
+</ul>
+<p class="pager__cta"><a class="btn btn--primary" href="../../#checker">Verificar um endereço</a> <a class="more" href="../../explicadores/">Todos os explicadores</a></p>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nada aqui é recomendação de investimento. O Y2Q é independente: Anthropic, NIST, CIRG e as demais instituições citadas aparecem só como fontes, sem endosso.</p>
+<ul class="footer__links">
+<li><a href="../../oficial/">Links oficiais</a></li>
+<li><a href="../../privacidade/">Privacidade</a></li>
+<li><a href="../../correcoes/">Correções</a></li>
+<li><a href="../../sobre/">Sobre</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Código no GitHub</a></li>
+</ul>
+<p class="footer__small">Texto sob CC BY 4.0, código sob MIT. Fatos até 01/12/2026.</p>
+</div>
+</footer>
+
+
+
+</body>
+</html>

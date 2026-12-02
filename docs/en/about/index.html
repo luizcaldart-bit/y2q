@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>About Y2Q · Y2Q</title>
+<meta name="description" content="What Y2Q does, what it does not do, and how it keeps its data.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/en/about/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/sobre/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/about/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/sobre/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="About Y2Q · Y2Q">
+<meta property="og:description" content="What Y2Q does, what it does not do, and how it keeps its data.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../../en/" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Main">
+<ul>
+<li><a href="../../en/#checker">Checker</a></li>
+<li><a href="../../en/#deadlines">Deadlines</a></li>
+<li><a href="../../en/#signals">Signals</a></li>
+<li><a href="../../en/explainers/">Explainers</a></li>
+<li><a href="../../en/about/">About</a></li>
+</ul>
+</nav>
+<a class="lang" href="../../sobre/" hreflang="pt-BR" lang="pt" aria-label="Ler esta página em português">Português</a>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<div class="wrap wrap--text">
+<header class="article__head">
+
+<h1 class="article__title">About Y2Q</h1>
+<p class="article__summary">What Y2Q does, what it does not do, and how it keeps its data.</p>
+<p class="article__meta">Updated on <time datetime="2026-12-02">2 Dec 2026</time></p>
+</header>
+<div class="prose">
+<p>Y2Q is a free, independent site that tracks quantum risk for crypto. The name comes from &quot;years to quantum&quot;, a nod to the millennium bug, Y2K. It gathers dated, sourced facts and offers a checker that shows whether a Bitcoin, Ethereum or Solana address has already left its public key in view.</p>
+<h2 id="what-y2q-does">What Y2Q does</h2>
+<ul><li>Shows the two NIST deadlines to move away from RSA and elliptic curves, 2030 and 2035.</li><li>Keeps a panel of five signals, each with a source and a date.</li><li>Checks an address&#39;s exposure and generates a card you can share without revealing the address.</li><li>Explains the subject in eight short texts, in Portuguese and English, with primary sources.</li></ul>
+<h2 id="what-y2q-does-not-do">What Y2Q does not do</h2>
+<ul><li><strong>It does not predict the Q-Day date.</strong> Nobody has published a reliable date, and the panel claims none.</li><li><strong>It does not say anything is &quot;quantum-proof&quot;.</strong> No major network is post-quantum end to end.</li><li><strong>It does not give investment advice</strong>, does not say what to buy, sell or move, and does not hold, swap or send anyone&#39;s assets.</li><li><strong>It never asks for a private key or recovery phrase</strong>, under any circumstances.</li><li><strong>It has no affiliation with Anthropic, NIST, the CIRG or the other institutions cited.</strong> The names appear only to point to the source, with no endorsement.</li></ul>
+<h2 id="how-the-data-is-kept">How the data is kept</h2>
+<p>The panel&#39;s signals live in a public file (<code>src/data/signals.json</code>), edited by hand, and each item has a source and a date. The text of the explainers is reviewed when a source changes. What is Y2Q&#39;s own reading, rather than data from the source, is marked in the text. The full change history is on <a href="https://github.com/luizcaldart-bit/y2q/commits/main" rel="noopener noreferrer">GitHub</a>.</p>
+<h2 id="how-to-ask-for-a-correction">How to ask for a correction</h2>
+<p>When a fact published here is wrong, the correction goes into the <a href="../corrections/">corrections log</a>, with the date, the previous text and the source. To report an error, open a <a href="https://github.com/luizcaldart-bit/y2q/issues/new?template=correcao.yml" rel="noopener noreferrer">correction on GitHub</a> naming the page and the source that shows the error.</p>
+<h2 id="code-and-license">Code and license</h2>
+<p>The code is open on <a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">GitHub</a> under the MIT license. The texts are under the Creative Commons CC BY 4.0 license: they can be copied and adapted, with credit and a link to the source. The typefaces (Bricolage Grotesque, Source Serif 4 and JetBrains Mono) are licensed under the SIL OFL and served by the site itself.</p>
+<p>The site is free and does not depend on any token. The project&#39;s official addresses and links are on a single page: <a href="../official/">official links</a>.</p>
+</div>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nothing here is investment advice. Y2Q is independent: Anthropic, NIST, the CIRG and the other institutions cited appear only as sources, with no endorsement.</p>
+<ul class="footer__links">
+<li><a href="../../en/official/">Official links</a></li>
+<li><a href="../../en/privacy/">Privacy</a></li>
+<li><a href="../../en/corrections/">Corrections</a></li>
+<li><a href="../../en/about/">About</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Code on GitHub</a></li>
+</ul>
+<p class="footer__small">Text under CC BY 4.0, code under MIT. Facts until 1 Dec 2026.</p>
+</div>
+</footer>
+
+
+
+</body>
+</html>

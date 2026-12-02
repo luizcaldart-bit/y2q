@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>What the 30 Nov attack does not reach · Y2Q</title>
+<meta name="description" content="Hash, STARK proofs and symmetric cryptography hold up. The map of what breaks, what wobbles and what resists.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/en/explainers/what-the-attack-does-not-reach/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-que-o-ataque-nao-alcanca/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/explainers/what-the-attack-does-not-reach/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-que-o-ataque-nao-alcanca/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="What the 30 Nov attack does not reach · Y2Q">
+<meta property="og:description" content="Hash, STARK proofs and symmetric cryptography hold up. The map of what breaks, what wobbles and what resists.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../../../en/" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Main">
+<ul>
+<li><a href="../../../en/#checker">Checker</a></li>
+<li><a href="../../../en/#deadlines">Deadlines</a></li>
+<li><a href="../../../en/#signals">Signals</a></li>
+<li><a href="../../../en/explainers/">Explainers</a></li>
+<li><a href="../../../en/about/">About</a></li>
+</ul>
+</nav>
+<a class="lang" href="../../../explicadores/o-que-o-ataque-nao-alcanca/" hreflang="pt-BR" lang="pt" aria-label="Ler esta página em português">Português</a>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<div class="wrap wrap--text">
+<header class="article__head">
+<p class="article__kicker">Explainer 5</p>
+<h1 class="article__title">What the 30 Nov attack does not reach</h1>
+<p class="article__summary">Hash, STARK proofs and symmetric cryptography hold up. The map of what breaks, what wobbles and what resists.</p>
+<p class="article__meta">Updated on <time datetime="2026-12-02">2 Dec 2026</time> · Facts until <time datetime="2026-12-01">1 Dec 2026</time></p>
+</header>
+<div class="prose">
+<p>The pattern of 2026 is erosion of margins, not collapse. Elliptic curves and RSA break in front of a large quantum computer. Structured lattices resist today, but with a new long-term doubt. Hash, symmetric cryptography, unstructured lattices and error-correcting codes hold up. As of 1 Dec 2026, nothing published breaks RSA-2048, elliptic curves, ML-KEM or ML-DSA at the sizes in use.</p>
+<h2 id="the-map">The map</h2>
+<div class="table"><table><thead><tr><th scope="col">Family</th><th scope="col">Examples</th><th scope="col">Verdict</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row" data-label="Family">Factoring and discrete log</th><td data-label="Examples">RSA; ECDSA (Bitcoin, Ethereum); Ed25519 (Solana); P-256 (passkeys)</td><td data-label="Verdict">Breaks</td><td data-label="Why">Shor&#39;s algorithm solves it, given a large quantum computer</td></tr><tr><th scope="row" data-label="Family">Pairings</th><td data-label="Examples">BLS (Ethereum validators), KZG, SNARK proofs Groth16 and PLONK-KZG</td><td data-label="Verdict">Breaks</td><td data-label="Why">They depend on elliptic curves</td></tr><tr><th scope="row" data-label="Family">Structured module lattice</th><td data-label="Examples">ML-KEM, ML-DSA</td><td data-label="Verdict">Wobbles, but resists today</td><td data-label="Why">Galactic quantum attack, with gain only as the degree n grows</td></tr><tr><th scope="row" data-label="Family">NTRU lattice</th><td data-label="Examples">Falcon (FN-DSA)</td><td data-label="Verdict">Wobbles more (reading to be confirmed with a cryptographer)</td><td data-label="Why">Uses degree 512 or 1,024, where the attack&#39;s gain grows</td></tr><tr><th scope="row" data-label="Family">Lattice isomorphism</th><td data-label="Examples">HAWK</td><td data-label="Verdict">Discarded</td><td data-label="Why">Classical attack by an AI model; left the NIST process on 29 Jul 2026</td></tr><tr><th scope="row" data-label="Family">Unstructured lattice</th><td data-label="Examples">FrodoKEM</td><td data-label="Verdict">Resists</td><td data-label="Why">No quantum improvement, and papers 2 to 4 reinforce the basis</td></tr><tr><th scope="row" data-label="Family">Hash, signatures</th><td data-label="Examples">SLH-DSA, XMSS, LMS, WOTS+</td><td data-label="Verdict">Resists</td><td data-label="Why">Only affected by Grover&#39;s algorithm, offset with 256-bit hashes</td></tr><tr><th scope="row" data-label="Family">Hash, proofs</th><td data-label="Examples">STARK</td><td data-label="Verdict">Resists</td><td data-label="Why">They use only hash functions</td></tr><tr><th scope="row" data-label="Family">Error-correcting codes</th><td data-label="Examples">HQC, Classic McEliece</td><td data-label="Verdict">Resists</td><td data-label="Why">Different math; HQC is NIST&#39;s backup</td></tr><tr><th scope="row" data-label="Family">Symmetric</th><td data-label="Examples">AES-256, SHA-256, SHA-3</td><td data-label="Verdict">Resists</td><td data-label="Why">Grover&#39;s algorithm only halves the bits</td></tr></tbody></table></div>
+<p>Table sources: <a href="https://cirg.org/statements/1/" rel="noopener noreferrer">CIRG</a>, <a href="https://arxiv.org/abs/2603.28846" rel="noopener noreferrer">Google, arXiv 2603.28846</a>, <a href="https://starkware.co/blog/starknets-quantum-edge-starks-and-native-account-abstraction/" rel="noopener noreferrer">StarkWare</a>, <a href="https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF" rel="noopener noreferrer">NSA CNSA 2.0</a>, <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener noreferrer">NIST</a>, <a href="https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html" rel="noopener noreferrer">The Hacker News</a>.</p>
+<h2 id="what-it-does-not-mean">What it does not mean</h2>
+<ul><li><strong>&quot;Resists&quot; is not &quot;guaranteed&quot;.</strong> It means no working attack is known, today. See <a href="../what-quantum-proof-does-not-mean/">explainer 8</a>.</li><li><strong>A hybrid does not protect against the quantum computer on its own.</strong> A post-quantum plus elliptic-curve hybrid, such as X25519MLKEM768, which Chrome has used since version 131, protects against a classical flaw in the new scheme. Against a quantum computer, the elliptic curve falls just the same.</li></ul>
+<h2 id="what-cryptographers-recommend">What cryptographers recommend</h2>
+<p>The CIRG made six recommendations:</p>
+<ol><li>Continue the post-quantum migration, because delaying prolongs dependence on RSA and elliptic curves.</li><li>Choose the highest security level each application can bear.</li><li>Combine schemes with different mathematical bases (hybrids).</li><li>Design agile systems, where a scheme can be swapped quickly.</li><li>Standardize more public-key systems of diverse designs, even at a loss of efficiency.</li><li>AI labs should share what they tried, what resisted and how much effort they spent.</li></ol>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://cirg.org/statements/1/" rel="noopener noreferrer">CIRG, statement on the results</a></li><li><a href="https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF" rel="noopener noreferrer">NSA, CNSA 2.0</a></li><li><a href="https://starkware.co/blog/starknets-quantum-edge-starks-and-native-account-abstraction/" rel="noopener noreferrer">StarkWare, Starknet and STARK proofs</a></li><li><a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener noreferrer">NIST, HQC selection</a></li><li><a href="https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html" rel="noopener noreferrer">The Hacker News, HAWK-256</a></li></ul>
+</div>
+</div>
+</article>
+<nav class="pager wrap wrap--text" aria-label="Eight short explainers">
+<ul>
+<li class="pager__prev"><a href="../../../en/explainers/the-nist-calendar-2030-and-2035/" rel="prev"><span>Previous explainer</span>&quot;The NIST calendar: 2030 and 2035&quot;</a></li>
+<li class="pager__next"><a href="../../../en/explainers/how-networks-plan-to-migrate/" rel="next"><span>Next explainer</span>How Bitcoin, Ethereum and Solana plan to migrate</a></li>
+</ul>
+<p class="pager__cta"><a class="btn btn--primary" href="../../../en/#checker">Check an address</a> <a class="more" href="../../../en/explainers/">All explainers</a></p>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nothing here is investment advice. Y2Q is independent: Anthropic, NIST, the CIRG and the other institutions cited appear only as sources, with no endorsement.</p>
+<ul class="footer__links">
+<li><a href="../../../en/official/">Official links</a></li>
+<li><a href="../../../en/privacy/">Privacy</a></li>
+<li><a href="../../../en/corrections/">Corrections</a></li>
+<li><a href="../../../en/about/">About</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Code on GitHub</a></li>
+</ul>
+<p class="footer__small">Text under CC BY 4.0, code under MIT. Facts until 1 Dec 2026.</p>
+</div>
+</footer>
+
+
+
+</body>
+</html>

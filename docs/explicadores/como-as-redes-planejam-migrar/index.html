@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Como Bitcoin, Ethereum e Solana planejam migrar · Y2Q</title>
+<meta name="description" content="Nenhuma grande rede é pós-quântica de ponta a ponta. O que existe em produção e o que é só plano.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/explicadores/como-as-redes-planejam-migrar/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/explicadores/como-as-redes-planejam-migrar/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/explainers/how-networks-plan-to-migrate/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/explicadores/como-as-redes-planejam-migrar/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="Como Bitcoin, Ethereum e Solana planejam migrar · Y2Q">
+<meta property="og:description" content="Nenhuma grande rede é pós-quântica de ponta a ponta. O que existe em produção e o que é só plano.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../../" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Principal">
+<ul>
+<li><a href="../../#checker">Verificador</a></li>
+<li><a href="../../#deadlines">Prazos</a></li>
+<li><a href="../../#signals">Sinais</a></li>
+<li><a href="../../explicadores/">Explicadores</a></li>
+<li><a href="../../sobre/">Sobre</a></li>
+</ul>
+</nav>
+<a class="lang" href="../../en/explainers/how-networks-plan-to-migrate/" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<div class="wrap wrap--text">
+<header class="article__head">
+<p class="article__kicker">Explicador 6</p>
+<h1 class="article__title">Como Bitcoin, Ethereum e Solana planejam migrar</h1>
+<p class="article__summary">Nenhuma grande rede é pós-quântica de ponta a ponta. O que existe em produção e o que é só plano.</p>
+<p class="article__meta">Atualizado em <time datetime="2026-12-02">02/12/2026</time> · Fatos até <time datetime="2026-12-01">01/12/2026</time></p>
+</header>
+<div class="prose">
+<p>Nenhuma grande rede é pós-quântica de ponta a ponta. A Algorand e a Sui estão à frente, a Ethereum tem equipe e roteiro até cerca de 2029, e o Bitcoin só tem rascunhos. Esta página resume o que está em produção e o que é apenas plano, com a fonte de cada item.</p>
+<h2 id="a-situacao-por-rede">A situação por rede</h2>
+<div class="table"><table><thead><tr><th scope="col">Rede</th><th scope="col">Em produção</th><th scope="col">Plano</th><th scope="col">Esquema escolhido</th></tr></thead><tbody><tr><th scope="row" data-label="Rede">Bitcoin</th><td data-label="Em produção">Nada pós-quântico</td><td data-label="Plano"><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" rel="noopener noreferrer">BIP-360</a>, nova saída sem caminho de chave, e <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" rel="noopener noreferrer">BIP-361</a>, que desliga as assinaturas antigas em fases de cerca de 3 e 5 anos; ambos rascunhos</td><td data-label="Esquema escolhido">Ainda sem esquema</td></tr><tr><th scope="row" data-label="Rede">Ethereum</th><td data-label="Em produção">Redes de teste de consenso pós-quântico</td><td data-label="Plano">Equipe dedicada desde jan/2026, prêmios de US$ 1 milhão e forks até cerca de 2029; contas migram por abstração de contas (<a href="https://pq.ethereum.org/" rel="noopener noreferrer">pq.ethereum.org</a>)</td><td data-label="Esquema escolhido">leanXMSS (hash) no consenso; Falcon, ML-DSA ou SPHINCS+ em avaliação para contas</td></tr><tr><th scope="row" data-label="Rede">Solana</th><td data-label="Em produção">Cofre Winternitz (hash)</td><td data-label="Plano">Os clientes Anza e Firedancer convergiram no Falcon, sem datas (<a href="https://solana.com/news/quantum-readiness" rel="noopener noreferrer">Solana</a>)</td><td data-label="Esquema escolhido">Falcon</td></tr><tr><th scope="row" data-label="Rede">Algorand</th><td data-label="Em produção">Contas Falcon-1024 nativas desde ago/2026</td><td data-label="Plano">Contas híbridas e proteção ampla até o fim de 2027 (<a href="https://algorand.co/blog/algorand-targets-broad-quantum-resilience-by-2027" rel="noopener noreferrer">Algorand</a>)</td><td data-label="Esquema escolhido">Falcon</td></tr><tr><th scope="row" data-label="Rede">Sui</th><td data-label="Em produção">Não informado na fonte</td><td data-label="Plano">Cofres SLH-DSA em 2026; contas ML-DSA-65 no 1º trimestre de 2027; multisig híbrido (<a href="https://www.sui.io/blog/making-sui-quantum-ready" rel="noopener noreferrer">Sui</a>)</td><td data-label="Esquema escolhido">ML-DSA-65 e SLH-DSA</td></tr></tbody></table></div>
+<h2 id="o-que-isso-nao-significa">O que isso não significa</h2>
+<ul><li><strong>Não significa que a sua carteira está em perigo hoje.</strong> Os planos existem porque a mudança leva anos, não porque o ataque seja iminente.</li><li><strong>Não significa que a migração seja automática.</strong> No Bitcoin, os BIPs citados são rascunhos e dependem de aprovação da comunidade. Na Ethereum, as contas migram por abstração de contas, uma etapa à parte da proteção da rede.</li><li><strong>Não significa que &quot;pós-quântico&quot; seja uma etiqueta confiável.</strong> Várias redes apostaram no Falcon, uma família que o artigo 1 também alcança, sem que o efeito concreto tenha sido quantificado. A Sui é a única grande rede que já combina reticulado com hash, como o CIRG recomenda.</li></ul>
+<h2 id="contas-inteligentes-e-redes-de-segunda-camada">Contas inteligentes e redes de segunda camada</h2>
+<p>Enquanto as redes migram devagar, contas inteligentes podem oferecer hoje um fator pós-quântico por cima da rede. A ressalva: nenhuma rede de segunda camada é pós-quântica de ponta a ponta antes de a Ethereum migrar. O Starknet usa provas STARK, baseadas em hash, e tem contas Falcon-512 em Cairo, ainda sem auditoria (<a href="https://starkware.co/blog/starknets-quantum-edge-starks-and-native-account-abstraction/" rel="noopener noreferrer">StarkWare</a>).</p>
+<h2 id="cuidado-com-golpes-de-migracao">Cuidado com golpes de &quot;migração&quot;</h2>
+<p>Anúncios de migração oficial vêm dos canais da própria rede. Quem pede a sua frase de recuperação, a conexão da carteira a um site desconhecido ou o envio de fundos para um &quot;endereço quântico seguro&quot; não está migrando nada.</p>
+<h2 id="fontes">Fontes</h2>
+<ul><li><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" rel="noopener noreferrer">BIP-360</a> e <a href="https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki" rel="noopener noreferrer">BIP-361</a></li><li><a href="https://pq.ethereum.org/" rel="noopener noreferrer">pq.ethereum.org</a></li><li><a href="https://solana.com/news/quantum-readiness" rel="noopener noreferrer">Solana, quantum readiness</a></li><li><a href="https://algorand.co/blog/algorand-targets-broad-quantum-resilience-by-2027" rel="noopener noreferrer">Algorand, resiliência quântica até 2027</a></li><li><a href="https://www.sui.io/blog/making-sui-quantum-ready" rel="noopener noreferrer">Sui, making Sui quantum-ready</a></li><li><a href="https://starkware.co/blog/starknets-quantum-edge-starks-and-native-account-abstraction/" rel="noopener noreferrer">StarkWare, Starknet e provas STARK</a></li></ul>
+</div>
+</div>
+</article>
+<nav class="pager wrap wrap--text" aria-label="Oito explicadores curtos">
+<ul>
+<li class="pager__prev"><a href="../../explicadores/o-que-o-ataque-nao-alcanca/" rel="prev"><span>Explicador anterior</span>O que o ataque de 30/11 não alcança</a></li>
+<li class="pager__next"><a href="../../explicadores/ia-e-criptografia-em-2026/" rel="next"><span>Próximo explicador</span>&quot;IA e criptografia em 2026: o que foi provado e o que é boato&quot;</a></li>
+</ul>
+<p class="pager__cta"><a class="btn btn--primary" href="../../#checker">Verificar um endereço</a> <a class="more" href="../../explicadores/">Todos os explicadores</a></p>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nada aqui é recomendação de investimento. O Y2Q é independente: Anthropic, NIST, CIRG e as demais instituições citadas aparecem só como fontes, sem endosso.</p>
+<ul class="footer__links">
+<li><a href="../../oficial/">Links oficiais</a></li>
+<li><a href="../../privacidade/">Privacidade</a></li>
+<li><a href="../../correcoes/">Correções</a></li>
+<li><a href="../../sobre/">Sobre</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Código no GitHub</a></li>
+</ul>
+<p class="footer__small">Texto sob CC BY 4.0, código sob MIT. Fatos até 01/12/2026.</p>
+</div>
+</footer>
+
+
+
+</body>
+</html>

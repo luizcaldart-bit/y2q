@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://luizcaldart-bit.github.io/y2q/sitemap.xml

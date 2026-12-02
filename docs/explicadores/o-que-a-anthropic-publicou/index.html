@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>O que a Anthropic publicou em 30/11/2026, e o que isso não significa · Y2Q</title>
+<meta name="description" content="Quatro artigos sobre um algoritmo quântico contra reticulados. Não quebra a criptografia em uso hoje.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-que-a-anthropic-publicou/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-que-a-anthropic-publicou/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/explainers/what-anthropic-published/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-que-a-anthropic-publicou/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="O que a Anthropic publicou em 30/11/2026, e o que isso não significa · Y2Q">
+<meta property="og:description" content="Quatro artigos sobre um algoritmo quântico contra reticulados. Não quebra a criptografia em uso hoje.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../../" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Principal">
+<ul>
+<li><a href="../../#checker">Verificador</a></li>
+<li><a href="../../#deadlines">Prazos</a></li>
+<li><a href="../../#signals">Sinais</a></li>
+<li><a href="../../explicadores/">Explicadores</a></li>
+<li><a href="../../sobre/">Sobre</a></li>
+</ul>
+</nav>
+<a class="lang" href="../../en/explainers/what-anthropic-published/" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<div class="wrap wrap--text">
+<header class="article__head">
+<p class="article__kicker">Explicador 1</p>
+<h1 class="article__title">O que a Anthropic publicou em 30/11/2026, e o que isso não significa</h1>
+<p class="article__summary">Quatro artigos sobre um algoritmo quântico contra reticulados. Não quebra a criptografia em uso hoje.</p>
+<p class="article__meta">Atualizado em <time datetime="2026-12-02">02/12/2026</time> · Fatos até <time datetime="2026-12-01">01/12/2026</time></p>
+</header>
+<div class="prose">
+<p>Em 30/11/2026 a Anthropic publicou quatro artigos sobre um algoritmo quântico contra uma família de problemas matemáticos chamada reticulados. O resultado não quebra a criptografia em uso hoje. Esta página separa o que está provado do que ainda é pergunta em aberto.</p>
+<h2 id="o-que-aconteceu">O que aconteceu</h2>
+<ul><li>São quatro artigos e uma verificação formal em Lean 4, uma linguagem em que um programa confere cada passo das provas. Tudo está no <a href="https://github.com/anthropics/formal-math/tree/main/lattices" rel="noopener noreferrer">repositório formal-math da Anthropic</a>.</li><li>Segundo o <a href="https://github.com/anthropics/formal-math/blob/main/lattices/README.md" rel="noopener noreferrer">README</a>, os resultados foram descobertos por um modelo Claude interno de pesquisa, e a formalização foi escrita por modelos de IA. Os 132 enunciados principais foram checados por máquina.</li><li>O artigo 1 descreve um algoritmo quântico de tempo quase polinomial para certos problemas de reticulados de módulo, incluindo versões do Ring-LWE e do Module-LWE. Reticulados estruturados são a base do ML-KEM e do ML-DSA, padrões do NIST.</li><li>Segundo o <a href="https://cirg.org/statements/1/" rel="noopener noreferrer">CIRG</a>, grupo de criptógrafos que avaliou o material antes da publicação, os artigos 2 a 4 reforçam a base teórica dos reticulados sem estrutura, como o FrodoKEM.</li></ul>
+<h2 id="o-que-isso-nao-significa">O que isso não significa</h2>
+<ul><li><strong>Não significa que o ML-KEM ou o ML-DSA foram quebrados.</strong> O CIRG diz que o resultado &quot;falls far short&quot; de comprometer os padrões do NIST. Segundo o CIRG, mesmo 2^1000 operações quânticas ficariam muito abaixo do custo contra os níveis mais baixos, o ML-KEM-512 e o ML-DSA-44.</li><li><strong>Não significa que Bitcoin, Ethereum ou Solana foram atingidos.</strong> Essas redes assinam com curvas elípticas, não com reticulados. A ameaça às curvas elípticas é outra, e vem de outro algoritmo: veja o <a href="../por-que-um-computador-quantico-ameaca-carteiras/">explicador 3</a>.</li><li><strong>Não é um ataque prático.</strong> Ele exige um computador quântico grande, que não existe nessa escala. O ganho aparece quando o grau n do reticulado cresce, e os padrões fixam n = 256 e sobem de nível aumentando o posto k, justamente onde o ataque continua exponencial.</li><li><strong>Ainda não foi reproduzido por terceiros.</strong> Segundo o <a href="https://antihype.com.br/c/seguranca/anthropic-artigo-algoritmo-quantico-reticulados-criptografia-pos-quantica/" rel="noopener noreferrer">ANTI/HYPE</a>, nenhuma equipe independente reproduziu a prova do algoritmo quântico. O próprio README diz que cabe ao leitor julgar se os enunciados formais dizem o mesmo que os artigos.</li></ul>
+<h2 id="por-que-importa-mesmo-assim">Por que importa mesmo assim</h2>
+<p>O CIRG considera razoável esperar que o ataque melhore em breve, e a pergunta em aberto é se a melhora baixará o custo nos parâmetros reais. <a href="https://scottaaronson.blog/?p=10405" rel="noopener noreferrer">Scott Aaronson</a>, da Universidade do Texas em Austin, chamou o resultado de grande avanço em criptoanálise, sem perigo iminente. O criptógrafo Noah Stephens-Davidowitz escreveu que a confiança nos padrões deve cair de forma notável e relata consenso por esquemas híbridos e parâmetros maiores.</p>
+<p>O recado maior é de velocidade: um modelo de IA achou um algoritmo quântico novo e entregou a prova verificada por máquina. Sistemas novos precisam nascer prontos para trocar de algoritmo.</p>
+<h2 id="o-que-continua-firme">O que continua firme</h2>
+<p>Assinaturas baseadas em hash e criptografia simétrica não dependem de reticulados. O <a href="../o-que-o-ataque-nao-alcanca/">explicador 5</a> detalha o que resiste.</p>
+<h2 id="o-que-ainda-esta-em-aberto">O que ainda está em aberto</h2>
+<ul><li>Não se sabe se a dependência do posto k pode cair. Para Aaronson, é isso que decidirá o impacto prático.</li><li>O artigo não dá contagem de qubits para os algoritmos principais.</li><li>O artigo 1 também alcança reticulados NTRU, a base do Falcon (FN-DSA), usado pela Algorand. O efeito concreto sobre o Falcon não foi quantificado.</li></ul>
+<h2 id="fontes">Fontes</h2>
+<ul><li><a href="https://github.com/anthropics/formal-math/tree/main/lattices" rel="noopener noreferrer">Anthropic, formal-math: os quatro artigos e o README</a></li><li><a href="https://cirg.org/statements/1/" rel="noopener noreferrer">CIRG, declaração sobre os resultados</a></li><li><a href="https://scottaaronson.blog/?p=10405" rel="noopener noreferrer">Scott Aaronson, comentário sobre o resultado</a></li><li><a href="https://antihype.com.br/c/seguranca/anthropic-artigo-algoritmo-quantico-reticulados-criptografia-pos-quantica/" rel="noopener noreferrer">ANTI/HYPE, cobertura em português</a></li><li><a href="https://blog.cloudflare.com/pq-is-still-safe/" rel="noopener noreferrer">Cloudflare, &quot;PQ is still safe&quot;, 01/12/2026</a></li></ul>
+</div>
+</div>
+</article>
+<nav class="pager wrap wrap--text" aria-label="Oito explicadores curtos">
+<ul>
+<li></li>
+<li class="pager__next"><a href="../../explicadores/chave-publica-exposta/" rel="next"><span>Próximo explicador</span>Chave pública exposta: o que é e como checar o seu endereço</a></li>
+</ul>
+<p class="pager__cta"><a class="btn btn--primary" href="../../#checker">Verificar um endereço</a> <a class="more" href="../../explicadores/">Todos os explicadores</a></p>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nada aqui é recomendação de investimento. O Y2Q é independente: Anthropic, NIST, CIRG e as demais instituições citadas aparecem só como fontes, sem endosso.</p>
+<ul class="footer__links">
+<li><a href="../../oficial/">Links oficiais</a></li>
+<li><a href="../../privacidade/">Privacidade</a></li>
+<li><a href="../../correcoes/">Correções</a></li>
+<li><a href="../../sobre/">Sobre</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Código no GitHub</a></li>
+</ul>
+<p class="footer__small">Texto sob CC BY 4.0, código sob MIT. Fatos até 01/12/2026.</p>
+</div>
+</footer>
+
+
+
+</body>
+</html>

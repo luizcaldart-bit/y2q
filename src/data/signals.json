@@ -1,0 +1,155 @@
+{
+  "updated": "2026-12-02",
+  "signals": [
+    {
+      "id": "logical-qubits",
+      "type": "bar",
+      "value": 70,
+      "reference": 1200,
+      "asOf": "2026-07-30",
+      "source": {
+        "url": "https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits",
+        "title": "IBM"
+      },
+      "referenceSource": { "url": "https://arxiv.org/abs/2603.28846", "title": "arXiv 2603.28846" },
+      "pt": {
+        "title": "Qubits lógicos já medidos",
+        "headline": "70",
+        "unit": "qubits lógicos",
+        "label": "Recorde de 2026 (IBM e Universidade de Chicago)",
+        "referenceLabel": "Estimativa para a curva de 256 bits: menos de 1.200",
+        "note": "Faltam cerca de 17 vezes em qubits lógicos (1.200 ÷ 70, conta do Y2Q). A Quantinuum relatou fidelidade lógica de 99,9995% em 19/10/2026 e prevê uma máquina tolerante a falhas até 2029 (HPCwire).",
+        "limit": "Qubits lógicos são o que importa para o ataque; não compare com a contagem de qubits físicos de anúncios."
+      },
+      "en": {
+        "title": "Logical qubits demonstrated",
+        "headline": "70",
+        "unit": "logical qubits",
+        "label": "2026 record (IBM and University of Chicago)",
+        "referenceLabel": "Estimate for the 256-bit curve: fewer than 1,200",
+        "note": "That is a factor of about 17 in logical qubits (1,200 ÷ 70, Y2Q arithmetic). Quantinuum reported 99.9995% logical fidelity on 19 Oct 2026 and projects a fault-tolerant machine by 2029 (HPCwire).",
+        "limit": "Logical qubits are what matters for the attack; do not compare with physical-qubit counts in announcements."
+      }
+    },
+    {
+      "id": "curve-estimate",
+      "type": "facts",
+      "asOf": "2026-03-30",
+      "source": { "url": "https://arxiv.org/abs/2603.28846", "title": "arXiv 2603.28846" },
+      "extraSource": { "url": "https://arxiv.org/abs/2505.15917", "title": "arXiv 2505.15917" },
+      "rows": [
+        { "pt": ["Qubits lógicos", "menos de 1.200"], "en": ["Logical qubits", "fewer than 1,200"] },
+        { "pt": ["Portas Toffoli", "menos de 90 milhões"], "en": ["Toffoli gates", "fewer than 90 million"] },
+        { "pt": ["Qubits físicos", "menos de 500 mil"], "en": ["Physical qubits", "fewer than 500,000"] },
+        { "pt": ["Tempo de execução", "minutos"], "en": ["Run time", "minutes"] }
+      ],
+      "pt": {
+        "title": "Recursos estimados para quebrar a curva de 256 bits",
+        "headline": "< 1.200",
+        "unit": "qubits lógicos",
+        "label": "Bitcoin, Ethereum e Solana assinam com curvas elípticas",
+        "note": "Estimativa de pesquisadores do Google e colaboradores, de 30/03/2026, para chips supercondutores com taxa de erro de 10^-3. Para o RSA-2048, Gidney estimou em maio de 2025 menos de 1 milhão de qubits ruidosos e menos de uma semana.",
+        "limit": "Estimativa de recursos não é data: diz quanto custa o ataque, não quando alguém terá a máquina."
+      },
+      "en": {
+        "title": "Estimated resources to break the 256-bit curve",
+        "headline": "< 1,200",
+        "unit": "logical qubits",
+        "label": "Bitcoin, Ethereum and Solana sign with elliptic curves",
+        "note": "Estimate by Google researchers and collaborators, dated 30 Mar 2026, for superconducting chips with a 10^-3 error rate. For RSA-2048, Gidney estimated in May 2025 fewer than 1 million noisy qubits and less than a week.",
+        "limit": "A resource estimate is not a date: it says what the attack costs, not when someone will have the machine."
+      }
+    },
+    {
+      "id": "ai-results",
+      "type": "status",
+      "asOf": "2026-12-01",
+      "source": { "url": "https://antihype.com.br/historias/ia-contra-a-criptografia-rsa/", "title": "ANTI/HYPE" },
+      "extraSource": { "url": "https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html", "title": "The Hacker News" },
+      "rows": [
+        { "state": "intact", "date": "2026-12-01", "pt": ["RSA-2048", "Nenhuma quebra publicada"], "en": ["RSA-2048", "No published break"] },
+        { "state": "intact", "date": "2026-12-01", "pt": ["Curvas elípticas (ECDSA, Ed25519)", "Nenhuma quebra publicada"], "en": ["Elliptic curves (ECDSA, Ed25519)", "No published break"] },
+        { "state": "intact", "date": "2026-12-01", "pt": ["ML-KEM e ML-DSA, tamanhos em uso", "Nenhuma quebra publicada"], "en": ["ML-KEM and ML-DSA, sizes in use", "No published break"] },
+        { "state": "broken", "date": "2026-07-29", "pt": ["HAWK-256", "Quebrado por IA, fora do processo do NIST"], "en": ["HAWK-256", "Broken by AI, out of the NIST process"] },
+        { "state": "reduced", "date": "2026-09-19", "pt": ["RSA-896", "Fatorado com ajuda de IA (recorde clássico)"], "en": ["RSA-896", "Factored with AI help (classical record)"] },
+        { "state": "rumor", "date": "2026-11", "pt": ["RSA-2048 quebrado por IA", "Boato, sem prova"], "en": ["RSA-2048 broken by AI", "Rumor, no proof"] }
+      ],
+      "pt": {
+        "title": "Resultados de IA contra a criptografia",
+        "headline": "Erosão, não colapso",
+        "unit": "",
+        "label": "Situação em 01/12/2026",
+        "note": "Em 2026 a IA derrubou um candidato fora dos padrões (HAWK) e ajudou num recorde de fatoração clássica (RSA-896). Os padrões em uso seguem sem quebra publicada.",
+        "limit": "Preprints e anúncios ainda não passaram por revisão de terceiros. A linha do tempo completa está no explicador 7."
+      },
+      "en": {
+        "title": "AI results against cryptography",
+        "headline": "Erosion, not collapse",
+        "unit": "",
+        "label": "Status on 1 Dec 2026",
+        "note": "In 2026 AI broke a candidate outside the standards (HAWK) and helped with a classical factoring record (RSA-896). The standards in use have no published break.",
+        "limit": "Preprints and announcements have not yet had third-party review. The full timeline is in explainer 7."
+      }
+    },
+    {
+      "id": "network-migration",
+      "type": "ladder",
+      "asOf": "2026-12-01",
+      "source": { "url": "https://pq.ethereum.org/", "title": "pq.ethereum.org" },
+      "extraSource": { "url": "https://algorand.co/blog/algorand-targets-broad-quantum-resilience-by-2027", "title": "Algorand" },
+      "stages": {
+        "pt": ["Plano ou rascunho", "Em teste", "Em produção, opcional", "Padrão da rede"],
+        "en": ["Plan or draft", "In testing", "In production, optional", "Network default"]
+      },
+      "rows": [
+        { "stage": 0, "pt": ["Bitcoin", "BIP-360 e BIP-361, rascunhos"], "en": ["Bitcoin", "BIP-360 and BIP-361, drafts"] },
+        { "stage": 1, "pt": ["Ethereum", "Redes de teste; forks até cerca de 2029"], "en": ["Ethereum", "Testnets; forks through about 2029"] },
+        { "stage": 2, "pt": ["Solana", "Cofre Winternitz (hash); Falcon sem datas"], "en": ["Solana", "Winternitz vault (hash); Falcon with no dates"] },
+        { "stage": 2, "pt": ["Algorand", "Contas Falcon-1024 desde ago/2026"], "en": ["Algorand", "Falcon-1024 accounts since Aug 2026"] },
+        { "stage": 0, "pt": ["Sui", "Cofres SLH-DSA em 2026; ML-DSA-65 no 1º tri/2027"], "en": ["Sui", "SLH-DSA vaults in 2026; ML-DSA-65 in Q1 2027"] }
+      ],
+      "pt": {
+        "title": "Migração das redes",
+        "headline": "Nenhuma é pós-quântica de ponta a ponta",
+        "unit": "",
+        "label": "Situação em 01/12/2026",
+        "note": "A classificação em quatro estágios é do Y2Q, feita a partir das fontes de cada rede (explicador 6). Nenhuma grande rede chegou ao último estágio.",
+        "limit": "Em produção e opcional não quer dizer que o seu saldo esteja protegido: depende de a conta usar o esquema novo."
+      },
+      "en": {
+        "title": "Network migration",
+        "headline": "None is post-quantum end to end",
+        "unit": "",
+        "label": "Status on 1 Dec 2026",
+        "note": "The four-stage classification is Y2Q's, made from each network's sources (explainer 6). No major network has reached the last stage.",
+        "limit": "In production and optional does not mean your balance is protected: it depends on the account using the new scheme."
+      }
+    },
+    {
+      "id": "probability",
+      "type": "range",
+      "asOf": "2025",
+      "source": { "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/", "title": "Global Risk Institute" },
+      "rows": [
+        { "low": 28, "high": 49, "pt": ["Em 10 anos"], "en": ["Within 10 years"] },
+        { "low": 51, "high": 70, "pt": ["Em 15 anos"], "en": ["Within 15 years"] }
+      ],
+      "pt": {
+        "title": "Chance de um computador quântico capaz",
+        "headline": "28% a 49%",
+        "unit": "em 10 anos",
+        "label": "Pesquisa com especialistas, Global Risk Institute, 2025",
+        "note": "A Ethereum Foundation projeta essa máquina entre o início e meados da década de 2030 (pq.ethereum.org).",
+        "limit": "É uma pesquisa de opinião de especialistas, não uma previsão: o Y2Q não afirma data para o Q-Day."
+      },
+      "en": {
+        "title": "Chance of a capable quantum computer",
+        "headline": "28% to 49%",
+        "unit": "within 10 years",
+        "label": "Expert survey, Global Risk Institute, 2025",
+        "note": "The Ethereum Foundation projects that machine between the early and mid 2030s (pq.ethereum.org).",
+        "limit": "It is an expert opinion survey, not a forecast: Y2Q does not state a date for Q-Day."
+      }
+    }
+  ]
+}

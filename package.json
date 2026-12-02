@@ -1,0 +1,24 @@
+{
+  "name": "y2q",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Y2Q: relógio do risco quântico para cripto. Fatos com data e fonte, verificador de exposição de endereços, sem cookies.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "npm run validate && npm run build && npm test",
+    "serve": "node scripts/serve.mjs",
+    "e2e": "node e2e/e2e.mjs",
+    "og": "node scripts/make-og.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.50.0"
+  }
+}

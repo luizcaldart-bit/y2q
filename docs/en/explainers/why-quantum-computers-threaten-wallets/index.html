@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Why a large quantum computer threatens wallet signatures · Y2Q</title>
+<meta name="description" content="Shor&#39;s algorithm, elliptic curves and the resource estimates, with the distance from today.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/en/explainers/why-quantum-computers-threaten-wallets/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/explicadores/por-que-um-computador-quantico-ameaca-carteiras/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/explainers/why-quantum-computers-threaten-wallets/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/explicadores/por-que-um-computador-quantico-ameaca-carteiras/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="Why a large quantum computer threatens wallet signatures · Y2Q">
+<meta property="og:description" content="Shor&#39;s algorithm, elliptic curves and the resource estimates, with the distance from today.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../../../en/" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Main">
+<ul>
+<li><a href="../../../en/#checker">Checker</a></li>
+<li><a href="../../../en/#deadlines">Deadlines</a></li>
+<li><a href="../../../en/#signals">Signals</a></li>
+<li><a href="../../../en/explainers/">Explainers</a></li>
+<li><a href="../../../en/about/">About</a></li>
+</ul>
+</nav>
+<a class="lang" href="../../../explicadores/por-que-um-computador-quantico-ameaca-carteiras/" hreflang="pt-BR" lang="pt" aria-label="Ler esta página em português">Português</a>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<div class="wrap wrap--text">
+<header class="article__head">
+<p class="article__kicker">Explainer 3</p>
+<h1 class="article__title">Why a large quantum computer threatens wallet signatures</h1>
+<p class="article__summary">Shor&#39;s algorithm, elliptic curves and the resource estimates, with the distance from today.</p>
+<p class="article__meta">Updated on <time datetime="2026-12-02">2 Dec 2026</time> · Facts until <time datetime="2026-12-01">1 Dec 2026</time></p>
+</header>
+<div class="prose">
+<p>Whoever holds crypto proves ownership with a digital signature made with the private key. Bitcoin and Ethereum sign with ECDSA and Solana with Ed25519, and both families rely on elliptic curves. Shor&#39;s algorithm, from 1994, solves the math problem that protects these keys, if a large enough quantum computer exists. The question is how large, and how far we are today.</p>
+<h2 id="what-the-estimates-say">What the estimates say</h2>
+<ul><li><strong>256-bit curve</strong> (the one wallets use). A paper by Google researchers and collaborators, dated 30 Mar 2026, estimates fewer than 1,200 logical qubits and fewer than 90 million Toffoli gates, or fewer than 1,450 logical qubits and fewer than 70 million gates. On superconducting chips with a 10^-3 error rate, the circuit would run in minutes with fewer than half a million physical qubits (<a href="https://arxiv.org/abs/2603.28846" rel="noopener noreferrer">arXiv 2603.28846</a>).</li><li><strong>RSA-2048.</strong> Craig Gidney estimated, in May 2025, fewer than 1 million noisy qubits and less than a week (<a href="https://arxiv.org/abs/2505.15917" rel="noopener noreferrer">arXiv 2505.15917</a>). The elliptic curves used by blockchains fall before RSA.</li><li><strong>What exists today.</strong> On 30 Jul 2026, IBM and the University of Chicago ran 70 logical qubits, the record of the year (<a href="https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits" rel="noopener noreferrer">IBM</a>). On 19 Oct 2026, Quantinuum reported 99.9995% logical fidelity on Helios and projected a fault-tolerant machine by 2029 (<a href="https://hpcwire.com/off-the-wire/quantinuum-reports-99-9995-logical-fidelity-on-helios-quantum-computer" rel="noopener noreferrer">HPCwire</a>).</li></ul>
+<p>Dividing 1,200 by 70 leaves a factor of about 17 in logical qubits (Y2Q&#39;s arithmetic from the two sources). On top of that, the circuit would need to run tens of millions of operations without error.</p>
+<h2 id="what-it-does-not-mean">What it does not mean</h2>
+<ul><li><strong>It does not mean the computer exists.</strong> No machine today comes close to running this attack.</li><li><strong>It is not a date.</strong> Resource estimates say how much the attack costs, not when someone will have the machine. They fall year after year, which is why the subject is tracked.</li><li><strong>It does not affect what does not use elliptic curves.</strong> Hash and symmetric cryptography remain solid (see <a href="../what-the-attack-does-not-reach/">explainer 5</a>).</li></ul>
+<h2 id="why-the-transaction-queue-matters">Why the transaction queue matters</h2>
+<p>A very fast machine could attack a transaction while it waits in the network&#39;s public queue, because at the moment of sending the public key already appears. That is why the Y2Q checker separates addresses that have already shown their key from those that have not spent yet (see <a href="../exposed-public-key/">explainer 2</a>).</p>
+<h2 id="when-the-race-starts">When the race starts</h2>
+<p>The Global Risk Institute estimated, in 2025, a 28% to 49% chance of a computer able to break today&#39;s cryptography within 10 years, and 51% to 70% within 15 years (<a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/" rel="noopener noreferrer">GRI</a>). The Ethereum Foundation projects that machine between the early and mid 2030s (<a href="https://pq.ethereum.org/" rel="noopener noreferrer">pq.ethereum.org</a>).</p>
+<p>Mosca&#39;s rule sums up the decision: if the time an asset must stay secure (x) plus the time to migrate (y) exceeds the time until the quantum computer (z), the delay has already begun. A secret that must last 5 to 15 years, with a 28% to 49% chance that z is under 10 years, already falls in that calculation.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2603.28846" rel="noopener noreferrer">Babbush et al., Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities (arXiv 2603.28846)</a></li><li><a href="https://arxiv.org/abs/2505.15917" rel="noopener noreferrer">Gidney, RSA-2048 with fewer than 1 million qubits (arXiv 2505.15917)</a></li><li><a href="https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits" rel="noopener noreferrer">IBM and the University of Chicago, 70 logical qubits</a></li><li><a href="https://hpcwire.com/off-the-wire/quantinuum-reports-99-9995-logical-fidelity-on-helios-quantum-computer" rel="noopener noreferrer">HPCwire, Quantinuum Helios</a></li><li><a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/" rel="noopener noreferrer">Global Risk Institute, Quantum Threat Timeline Report 2025</a></li><li><a href="https://pq.ethereum.org/" rel="noopener noreferrer">pq.ethereum.org</a></li></ul>
+</div>
+</div>
+</article>
+<nav class="pager wrap wrap--text" aria-label="Eight short explainers">
+<ul>
+<li class="pager__prev"><a href="../../../en/explainers/exposed-public-key/" rel="prev"><span>Previous explainer</span>&quot;Exposed public key: what it is and how to check your address&quot;</a></li>
+<li class="pager__next"><a href="../../../en/explainers/the-nist-calendar-2030-and-2035/" rel="next"><span>Next explainer</span>&quot;The NIST calendar: 2030 and 2035&quot;</a></li>
+</ul>
+<p class="pager__cta"><a class="btn btn--primary" href="../../../en/#checker">Check an address</a> <a class="more" href="../../../en/explainers/">All explainers</a></p>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nothing here is investment advice. Y2Q is independent: Anthropic, NIST, the CIRG and the other institutions cited appear only as sources, with no endorsement.</p>
+<ul class="footer__links">
+<li><a href="../../../en/official/">Official links</a></li>
+<li><a href="../../../en/privacy/">Privacy</a></li>
+<li><a href="../../../en/corrections/">Corrections</a></li>
+<li><a href="../../../en/about/">About</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Code on GitHub</a></li>
+</ul>
+<p class="footer__small">Text under CC BY 4.0, code under MIT. Facts until 1 Dec 2026.</p>
+</div>
+</footer>
+
+
+
+</body>
+</html>

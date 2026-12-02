@@ -1,0 +1,289 @@
+{
+  "lang": "en",
+  "locale": "en-US",
+  "htmlLang": "en",
+  "ogLocale": "en_US",
+  "site": {
+    "title": "Y2Q: the quantum-risk clock for crypto",
+    "tagline": "Dated, sourced facts about quantum risk for crypto, and a checker that tells you whether your address has already shown its public key.",
+    "description": "Y2Q shows dated, sourced facts about quantum risk for Bitcoin, Ethereum and Solana, and checks in seconds whether an address has already left its public key in view. Free, no account, no cookies."
+  },
+  "nav": {
+    "label": "Main",
+    "checker": "Checker",
+    "deadlines": "Deadlines",
+    "signals": "Signals",
+    "explainers": "Explainers",
+    "about": "About",
+    "skip": "Skip to content",
+    "switchLang": "Português",
+    "switchLangLabel": "Ler esta página em português"
+  },
+  "hero": {
+    "title": "Has your wallet shown its public key yet?",
+    "lead": "Paste a Bitcoin, Ethereum or Solana address. Y2Q tells you in seconds whether its public key is already in view, with no account and without storing the address."
+  },
+  "checker": {
+    "label": "Public address",
+    "placeholder": "bc1q…, 1…, 3…, 0x… or a Solana address",
+    "submit": "Check",
+    "clear": "Clear",
+    "examplesLead": "No address at hand? Try an example:",
+    "exampleSolana": "Solana address",
+    "exampleTaproot": "Bitcoin Taproot",
+    "safety": "Never type a recovery phrase or a private key. Y2Q only needs the public address.",
+    "privacy": "For Bitcoin (except Taproot) and Ethereum, your browser queries third-party public services, which see the address. Details on the privacy page.",
+    "privacyLink": "Privacy",
+    "checking": "Querying the network…",
+    "errors": {
+      "empty": "Paste an address to check.",
+      "name": "Names such as .eth are not accepted. Paste the address that starts with 0x.",
+      "eth_length": "Ethereum addresses are 0x followed by 40 characters (digits 0 to 9 and letters a to f). Check that the address is complete.",
+      "bad_checksum": "The address has a typo: its check code does not match. Copy it again, without deleting or adding characters.",
+      "testnet": "This address belongs to a test network, not the main network.",
+      "unsupported_witness": "This Bitcoin address uses a format Y2Q does not recognize yet.",
+      "unknown": "I did not recognize this format. Y2Q accepts Bitcoin addresses (starting with 1, 3 or bc1), Ethereum (0x…) and Solana (32 to 44 letters and digits)."
+    },
+    "noscript": "The checker needs JavaScript enabled in your browser. Without it, the rules are in explainer 2."
+  },
+  "result": {
+    "heading": "Result",
+    "network": "Network",
+    "why": "Why",
+    "means": "What it means",
+    "checkedAt": "Checked on",
+    "via": "Queried through",
+    "notes": "Notes",
+    "states": {
+      "exposed": "Public key in view",
+      "hidden": "Public key still hidden",
+      "contract": "Smart contract",
+      "unknown": "Could not decide"
+    },
+    "networks": {
+      "bitcoin": "Bitcoin",
+      "ethereum": "Ethereum",
+      "solana": "Solana"
+    },
+    "kinds": {
+      "p2pkh": "legacy address, starts with 1",
+      "p2sh": "address starts with 3",
+      "p2wpkh": "SegWit, starts with bc1q",
+      "p2wsh": "script SegWit, starts with bc1q",
+      "p2tr": "Taproot, starts with bc1p",
+      "evm": "Ethereum-compatible account",
+      "ed25519": "Ed25519 key"
+    },
+    "reasons": {
+      "bitcoin": {
+        "spent": "This address has already spent coins. When spending, the public key (or script) was published on the blockchain.",
+        "unspent": "This address has only received coins and never spent. Only the hash of the key appears on the blockchain.",
+        "unused": "This address has no history on the blockchain yet.",
+        "taproot": "Taproot addresses (bc1p) carry the output key inside the address itself, from creation."
+      },
+      "ethereum": {
+        "nonce": "This account has already sent transactions. The public key can be recovered from the signature of any of them.",
+        "no_sends": "This account has never sent a transaction on Ethereum mainnet, so the public key has not been revealed there yet.",
+        "contract": "This address is a smart contract. Contracts have no signing key of their own, and the risk depends on whoever controls them."
+      },
+      "solana": {
+        "always": "On Solana the address is the public key itself, so it has been in view since creation."
+      },
+      "lookup_failed": "The public lookup services did not answer, or answered something unexpected. Try again in a moment."
+    },
+    "meanings": {
+      "exposed": "A large quantum computer could derive the private key from the public one. That computer does not exist today: exposed does not mean anyone can steal right now.",
+      "hidden": "The key only appears when there is a spend. Still hidden does not mean safe forever, because the next spend reveals it.",
+      "contract": "To assess the risk, look at how the contract validates signatures and who controls it.",
+      "unknown": "Y2Q could not decide. No conclusion about the address."
+    },
+    "extra": {
+      "empty": "The address has no balance, so there is nothing to protect in it.",
+      "evmOtherChains": "We only look at Ethereum mainnet. If this address has sent transactions on another compatible network, such as Polygon or Base, the key is also in view.",
+      "no_checksum": "The address came all lowercase or all uppercase, without a checksum. Check that there is no typo.",
+      "learnMore": "How each network works"
+    }
+  },
+  "card": {
+    "title": "Card to share",
+    "intro": "The card does not show the address, only the network, the result and the date. It is generated in your browser and is not sent anywhere.",
+    "includeAddress": "Include the shortened address on the card",
+    "download": "Download card (PNG)",
+    "share": "Share",
+    "copy": "Copy text",
+    "copied": "Text copied.",
+    "downloaded": "Card downloaded.",
+    "shareFailed": "Could not open sharing. Download the card and send the image.",
+    "alt": "Card with the check result",
+    "footnoteLines": [
+      "Exposed does not mean anyone can steal today.",
+      "Nothing here is investment advice."
+    ],
+    "shareText": "I checked a {network} address on Y2Q: {state}. Exposed does not mean anyone can steal today. {url}"
+  },
+  "deadlines": {
+    "title": "Two NIST deadlines, not a forecast",
+    "lead": "NIST, the US standards agency, set the end of 2030 to deprecate RSA and elliptic curves, and the end of 2035 to disallow them in its standards. Bitcoin, Ethereum and Solana wallets use elliptic curves.",
+    "today": "today",
+    "daysLeft": "days",
+    "passed": "deadline passed",
+    "d2030Title": "End of 2030",
+    "d2030Text": "NIST starts deprecating RSA and elliptic curves.",
+    "d2035Title": "End of 2035",
+    "d2035Text": "NIST disallows RSA and elliptic curves in its standards.",
+    "caveat": "These are rule deadlines, not the date a capable quantum computer will exist. Nobody has published that date, and Y2Q does not claim one.",
+    "rulerLabel": "Timeline ruler from 2026 to 2035",
+    "readMore": "Read the explainer on the calendar",
+    "until": "until Dec 31 (UTC)"
+  },
+  "signals": {
+    "title": "Five signals, each with a source and a date",
+    "lead": "The panel does not predict Q-Day. It shows dated facts, with sources, updated by hand in a public file. Every correction goes into an open log.",
+    "source": "Source",
+    "asOf": "Data from",
+    "limit": "What this signal does not show",
+    "updated": "Panel updated on",
+    "corrections": "See the corrections log",
+    "states": {
+      "intact": "No published break",
+      "broken": "Broken",
+      "reduced": "Classical record",
+      "rumor": "Rumor"
+    },
+    "barRef": "{ref}",
+    "gapNote": "about 17 times short"
+  },
+  "explainers": {
+    "title": "Eight short explainers",
+    "lead": "Each one has a primary source and a date. The first four give the context for the checker and the panel.",
+    "updated": "Updated on",
+    "factsUntil": "Facts until",
+    "next": "Next explainer",
+    "prev": "Previous explainer",
+    "all": "All explainers",
+    "sources": "Sources",
+    "cta": "Check an address",
+    "number": "Explainer {n}"
+  },
+  "principles": {
+    "title": "How Y2Q works",
+    "items": [
+      {
+        "t": "Fact before opinion",
+        "x": "Every number has a date and a source, and what is Y2Q's own reading is marked as such."
+      },
+      {
+        "t": "No date forecast",
+        "x": "The panel does not claim when Q-Day will be, and never says something is safe from quantum computers."
+      },
+      {
+        "t": "No account, no cookies",
+        "x": "The address you type is not stored, and the site sets no cookies in your browser."
+      },
+      {
+        "t": "Open code",
+        "x": "Anyone can check what the site does and propose corrections on GitHub."
+      },
+      {
+        "t": "No investment advice",
+        "x": "Y2Q informs. It does not tell you what to buy, sell or move."
+      }
+    ],
+    "link": "About Y2Q"
+  },
+  "footer": {
+    "disclaimer": "Nothing here is investment advice. Y2Q is independent: Anthropic, NIST, the CIRG and the other institutions cited appear only as sources, with no endorsement.",
+    "official": "Official links",
+    "privacy": "Privacy",
+    "corrections": "Corrections",
+    "about": "About",
+    "code": "Code on GitHub",
+    "license": "Text under CC BY 4.0, code under MIT.",
+    "factsUntil": "Facts until {date}."
+  },
+  "pages": {
+    "about": {
+      "slug": "about",
+      "navTitle": "About"
+    },
+    "privacy": {
+      "slug": "privacy",
+      "navTitle": "Privacy"
+    },
+    "corrections": {
+      "slug": "corrections",
+      "navTitle": "Corrections"
+    },
+    "official": {
+      "slug": "official",
+      "navTitle": "Official links"
+    },
+    "explainersDir": "explainers"
+  },
+  "corrections": {
+    "title": "Corrections log",
+    "lead": "When a fact published here is wrong, the correction goes into this list, with the date, what was written, what it says now and the source. Nothing is erased silently: the full history is also on GitHub.",
+    "empty": "No corrections so far.",
+    "date": "Date",
+    "page": "Page",
+    "was": "Was",
+    "now": "Now",
+    "source": "Source",
+    "report": "Report a factual error",
+    "reportText": "Spotted something wrong? Open a correction on GitHub, naming the page and the source that shows the error."
+  },
+  "official": {
+    "title": "Official links",
+    "lead": "This is the only page that lists the project's official addresses and profiles. If a link or address is not here, it is not Y2Q's.",
+    "channels": "Channels",
+    "tokenTitle": "Token",
+    "noToken": "There is no official Y2Q token at this moment. If anyone offers \"the Y2Q token\" anywhere, it is not from this project.",
+    "tokenStatement": "Narrative token about quantum risk. No financial utility and no promise of return. The site is free and works the same for those who hold the token and those who do not.",
+    "fields": {
+      "name": "Name",
+      "ticker": "Ticker",
+      "chain": "Network",
+      "platform": "Platform",
+      "contract": "Contract address",
+      "launchedAt": "Created on",
+      "creatorBuy": "Creator's initial buy",
+      "creatorWallet": "Wallet of the initial buy",
+      "feeWallet": "Public wallet for the creator fees (running costs)",
+      "reports": "Monthly accounting"
+    },
+    "checkContract": "Compare this address, character by character, with what pump.fun and Solscan show before any action.",
+    "copy": "Copy",
+    "copied": "Copied.",
+    "warnTitle": "Before anything else",
+    "warn": [
+      "Never type your recovery phrase on any site, not even one that claims to be Y2Q's.",
+      "Nobody from the project messages you privately to offer help, partnerships or \"guarantees\" of anything.",
+      "Imitations of the name and ticker exist. The contract address on this page is the reference."
+    ]
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address does not exist on Y2Q. Go back to the start or see the explainers.",
+    "home": "Go to the start"
+  },
+  "privacyAnalytics": {
+    "on": "We count visits with GoatCounter, a free counter that uses no cookies and stores no personal data. It only records that a page was opened.",
+    "off": "This site uses no visit counter and no cookies."
+  },
+  "dates": {
+    "months": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ]
+  }
+}

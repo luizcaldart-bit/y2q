@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>&quot;Exposed public key: what it is and how to check your address&quot; · Y2Q</title>
+<meta name="description" content="When a wallet&#39;s public key becomes visible, and why that matters for quantum risk.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/en/explainers/exposed-public-key/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/explicadores/chave-publica-exposta/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/explainers/exposed-public-key/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/explicadores/chave-publica-exposta/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="&quot;Exposed public key: what it is and how to check your address&quot; · Y2Q">
+<meta property="og:description" content="When a wallet&#39;s public key becomes visible, and why that matters for quantum risk.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../../../en/" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Main">
+<ul>
+<li><a href="../../../en/#checker">Checker</a></li>
+<li><a href="../../../en/#deadlines">Deadlines</a></li>
+<li><a href="../../../en/#signals">Signals</a></li>
+<li><a href="../../../en/explainers/">Explainers</a></li>
+<li><a href="../../../en/about/">About</a></li>
+</ul>
+</nav>
+<a class="lang" href="../../../explicadores/chave-publica-exposta/" hreflang="pt-BR" lang="pt" aria-label="Ler esta página em português">Português</a>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<div class="wrap wrap--text">
+<header class="article__head">
+<p class="article__kicker">Explainer 2</p>
+<h1 class="article__title">&quot;Exposed public key: what it is and how to check your address&quot;</h1>
+<p class="article__summary">When a wallet&#39;s public key becomes visible, and why that matters for quantum risk.</p>
+<p class="article__meta">Updated on <time datetime="2026-12-02">2 Dec 2026</time> · Facts until <time datetime="2026-12-01">1 Dec 2026</time></p>
+</header>
+<div class="prose">
+<p>A wallet has a private key, which signs operations and is secret, and a public key, which is used to check the signature and can be visible. We say an address is <strong>exposed</strong> when its public key already appears on the blockchain. A large quantum computer could derive the private key from the public one. That does not mean anyone can do it today.</p>
+<h2 id="when-the-public-key-becomes-visible">When the public key becomes visible</h2>
+<div class="table"><table><thead><tr><th scope="col">Network</th><th scope="col">When the public key becomes visible</th><th scope="col">How Y2Q checks</th></tr></thead><tbody><tr><th scope="row" data-label="Network">Bitcoin, addresses starting with 1, 3 or bc1q</th><td data-label="When the public key becomes visible">Only after the first spend</td><td data-label="How Y2Q checks">The address&#39;s spending history, on a public block explorer</td></tr><tr><th scope="row" data-label="Network">Bitcoin, Taproot addresses (bc1p)</th><td data-label="When the public key becomes visible">From creation</td><td data-label="How Y2Q checks">No lookup: the rule applies to every address of this type</td></tr><tr><th scope="row" data-label="Network">Ethereum</th><td data-label="When the public key becomes visible">After the first transaction sent by the account</td><td data-label="How Y2Q checks">Number of sent transactions (nonce), on a public node: greater than zero means exposed</td></tr><tr><th scope="row" data-label="Network">Solana</th><td data-label="When the public key becomes visible">Always: the address is the public key itself</td><td data-label="How Y2Q checks">No lookup</td></tr></tbody></table></div>
+<p>On networks where the address holds a hash of the key, such as legacy Bitcoin, the key only appears when the owner spends. So an address that has only received coins keeps its key hidden. On Ethereum, every ordinary account that has sent a transaction has revealed its public key, according to <a href="https://pq.ethereum.org/" rel="noopener noreferrer">pq.ethereum.org</a>.</p>
+<h2 id="how-much-bitcoin-is-exposed">How much bitcoin is exposed</h2>
+<p>It depends on the definition. Glassnode counts 1.92 million BTC as structurally exposed (9.6% of supply) and 4.12 million as operationally exposed (20.6%), according to <a href="https://cointelegraph.com/news/nearly-10-bitcoin-supply-structurally-unsafe-quantum-breakthrough-glassnode" rel="noopener noreferrer">Cointelegraph</a>. Other counts reach 6.4 to 6.9 million BTC, according to <a href="https://www.fxstreet.com/cryptocurrencies/news/the-estimates-keep-falling-why-bitcoins-quantum-countdown-is-accelerating-202610221331" rel="noopener noreferrer">FXStreet</a>.</p>
+<h2 id="what-the-checker-result-does-not-say">What the checker result does not say</h2>
+<ul><li><strong>Exposed is not stolen.</strong> Nobody has a quantum computer capable of using the public key today. The result shows a technical condition, not an attack.</li><li><strong>Hidden is not safe forever.</strong> When the owner spends, the key appears. A fast enough computer could try to attack the transaction while it waits in the network&#39;s public queue.</li><li><strong>We only look at Ethereum mainnet.</strong> If the same address has already sent transactions on another compatible network, such as Polygon or Base, the key is also visible, and the checker does not see that.</li><li><strong>Smart contracts have no key of their own.</strong> If the address is a contract, the risk depends on whoever controls it.</li><li><strong>Empty address.</strong> When the address has no balance, there is nothing to protect in it, even if the key is exposed.</li></ul>
+<h2 id="what-you-can-do-today">What you can do today</h2>
+<p>No major network has post-quantum protection ready for ordinary users (see <a href="../how-networks-plan-to-migrate/">explainer 6</a>). One common practice is not to reuse Bitcoin addresses, because each spend exposes the key of the address used. Beyond that, follow your network&#39;s official announcements. There is no urgency that justifies moving money because of a notice on the internet, and anyone who asks for your recovery phrase in the name of a &quot;quantum upgrade&quot; is running a scam.</p>
+<h2 id="privacy">Privacy</h2>
+<p>Y2Q never asks for a private key or recovery phrase, only the public address. The lookup goes through third-party public services, described on the <a href="../../privacy/">privacy page</a>.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://pq.ethereum.org/" rel="noopener noreferrer">pq.ethereum.org, Ethereum Foundation post-quantum roadmap</a></li><li><a href="https://cointelegraph.com/news/nearly-10-bitcoin-supply-structurally-unsafe-quantum-breakthrough-glassnode" rel="noopener noreferrer">Cointelegraph, Glassnode estimate of exposed bitcoin</a></li><li><a href="https://www.fxstreet.com/cryptocurrencies/news/the-estimates-keep-falling-why-bitcoins-quantum-countdown-is-accelerating-202610221331" rel="noopener noreferrer">FXStreet, other estimates of exposed bitcoin</a></li><li><a href="https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki" rel="noopener noreferrer">BIP-360, new Bitcoin output without a key path (draft)</a></li></ul>
+</div>
+</div>
+</article>
+<nav class="pager wrap wrap--text" aria-label="Eight short explainers">
+<ul>
+<li class="pager__prev"><a href="../../../en/explainers/what-anthropic-published/" rel="prev"><span>Previous explainer</span>What Anthropic published on 30 Nov 2026, and what it does not mean</a></li>
+<li class="pager__next"><a href="../../../en/explainers/why-quantum-computers-threaten-wallets/" rel="next"><span>Next explainer</span>Why a large quantum computer threatens wallet signatures</a></li>
+</ul>
+<p class="pager__cta"><a class="btn btn--primary" href="../../../en/#checker">Check an address</a> <a class="more" href="../../../en/explainers/">All explainers</a></p>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nothing here is investment advice. Y2Q is independent: Anthropic, NIST, the CIRG and the other institutions cited appear only as sources, with no endorsement.</p>
+<ul class="footer__links">
+<li><a href="../../../en/official/">Official links</a></li>
+<li><a href="../../../en/privacy/">Privacy</a></li>
+<li><a href="../../../en/corrections/">Corrections</a></li>
+<li><a href="../../../en/about/">About</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Code on GitHub</a></li>
+</ul>
+<p class="footer__small">Text under CC BY 4.0, code under MIT. Facts until 1 Dec 2026.</p>
+</div>
+</footer>
+
+
+
+</body>
+</html>

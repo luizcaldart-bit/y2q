@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>&quot;The NIST calendar: 2030 and 2035&quot; · Y2Q</title>
+<meta name="description" content="The two official deadlines to move away from RSA and elliptic curves, and why they are not a Q-Day forecast.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/en/explainers/the-nist-calendar-2030-and-2035/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-calendario-do-nist-2030-e-2035/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/explainers/the-nist-calendar-2030-and-2035/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-calendario-do-nist-2030-e-2035/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="&quot;The NIST calendar: 2030 and 2035&quot; · Y2Q">
+<meta property="og:description" content="The two official deadlines to move away from RSA and elliptic curves, and why they are not a Q-Day forecast.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../../../en/" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Main">
+<ul>
+<li><a href="../../../en/#checker">Checker</a></li>
+<li><a href="../../../en/#deadlines">Deadlines</a></li>
+<li><a href="../../../en/#signals">Signals</a></li>
+<li><a href="../../../en/explainers/">Explainers</a></li>
+<li><a href="../../../en/about/">About</a></li>
+</ul>
+</nav>
+<a class="lang" href="../../../explicadores/o-calendario-do-nist-2030-e-2035/" hreflang="pt-BR" lang="pt" aria-label="Ler esta página em português">Português</a>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<div class="wrap wrap--text">
+<header class="article__head">
+<p class="article__kicker">Explainer 4</p>
+<h1 class="article__title">&quot;The NIST calendar: 2030 and 2035&quot;</h1>
+<p class="article__summary">The two official deadlines to move away from RSA and elliptic curves, and why they are not a Q-Day forecast.</p>
+<p class="article__meta">Updated on <time datetime="2026-12-02">2 Dec 2026</time> · Facts until <time datetime="2026-12-01">1 Dec 2026</time></p>
+</header>
+<div class="prose">
+<p>NIST, the US standards agency, set two deadlines to move away from RSA and elliptic curves: they become deprecated after 2030 and disallowed in NIST standards after 2035. These are the two milestones of the Y2Q countdown. They are rule deadlines, not a forecast of when a capable quantum computer will exist.</p>
+<h2 id="what-happened">What happened</h2>
+<ul><li><strong>NIST IR 8547</strong> became final in Oct 2026: RSA and elliptic curves are deprecated after 2030 and disallowed in NIST standards after 2035 (<a href="https://www.helpnetsecurity.com/2026/10/28/nist-post-quantum-cryptography-migration-roadmap/" rel="noopener noreferrer">Help Net Security</a>).</li><li>Only three post-quantum standards are final: <strong>FIPS 203</strong> (ML-KEM, key exchange), <strong>204</strong> (ML-DSA, signature) and <strong>205</strong> (SLH-DSA, hash-based signature), dated 13 Aug 2024. FIPS 206 (Falcon) is still in development, and HQC has no published standard yet (<a href="https://csrc.nist.gov/projects/post-quantum-cryptography/pqc-standardization" rel="noopener noreferrer">NIST CSRC</a>).</li><li>The third round of additional signatures has 8 candidates, none lattice-based, after HAWK left (<a href="https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc" rel="noopener noreferrer">NIST</a>).</li><li>The NSA, in CNSA 2.0, requires ML-KEM-1024, ML-DSA-87, LMS or XMSS, AES-256 and SHA-384 or SHA-512 (<a href="https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF" rel="noopener noreferrer">NSA</a>).</li></ul>
+<h2 id="what-it-does-not-mean">What it does not mean</h2>
+<ul><li><strong>It is not the Q-Day date.</strong> Y2Q counts the days to the last instant of 2030 and of 2035 (UTC) because they are published deadlines. Nobody has published a reliable date for the quantum computer.</li><li><strong>It does not bind Bitcoin, Ethereum or Solana.</strong> The calendar applies to NIST standards. For crypto networks it is a signal of where the industry is heading, and that reading is Y2Q&#39;s.</li><li><strong>It is not a reaction to the 30 Nov result.</strong> As of 1 Dec 2026, NIST, NSA, BSI, ANSSI and IETF had not officially reacted to Anthropic&#39;s result.</li></ul>
+<h2 id="what-remains-solid">What remains solid</h2>
+<p>NIST already diversifies the math families in its standards, as the CIRG recommends after 30 Nov: hash (SLH-DSA), lattices (ML-KEM, ML-DSA) and, as a backup, error-correcting codes (HQC).</p>
+<h2 id="why-it-matters-to-builders">Why it matters to builders</h2>
+<p>A bond or contract maturing after 2035, signed today with RSA or ECDSA, uses an algorithm with a ban date already set. The same reasoning applies to new systems: the lesson of the calendar is to design for swapping algorithms.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://www.helpnetsecurity.com/2026/10/28/nist-post-quantum-cryptography-migration-roadmap/" rel="noopener noreferrer">Help Net Security, NIST IR 8547 final</a></li><li><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/pqc-standardization" rel="noopener noreferrer">NIST CSRC, post-quantum standardization</a></li><li><a href="https://www.nist.gov/news-events/news/2026/05/nine-candidates-advance-third-round-additional-digital-signatures-pqc" rel="noopener noreferrer">NIST, third round of additional signatures</a></li><li><a href="https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF" rel="noopener noreferrer">NSA, CNSA 2.0</a></li><li><a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener noreferrer">NIST, HQC selection</a></li></ul>
+</div>
+</div>
+</article>
+<nav class="pager wrap wrap--text" aria-label="Eight short explainers">
+<ul>
+<li class="pager__prev"><a href="../../../en/explainers/why-quantum-computers-threaten-wallets/" rel="prev"><span>Previous explainer</span>Why a large quantum computer threatens wallet signatures</a></li>
+<li class="pager__next"><a href="../../../en/explainers/what-the-attack-does-not-reach/" rel="next"><span>Next explainer</span>What the 30 Nov attack does not reach</a></li>
+</ul>
+<p class="pager__cta"><a class="btn btn--primary" href="../../../en/#checker">Check an address</a> <a class="more" href="../../../en/explainers/">All explainers</a></p>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nothing here is investment advice. Y2Q is independent: Anthropic, NIST, the CIRG and the other institutions cited appear only as sources, with no endorsement.</p>
+<ul class="footer__links">
+<li><a href="../../../en/official/">Official links</a></li>
+<li><a href="../../../en/privacy/">Privacy</a></li>
+<li><a href="../../../en/corrections/">Corrections</a></li>
+<li><a href="../../../en/about/">About</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Code on GitHub</a></li>
+</ul>
+<p class="footer__small">Text under CC BY 4.0, code under MIT. Facts until 1 Dec 2026.</p>
+</div>
+</footer>
+
+
+
+</body>
+</html>

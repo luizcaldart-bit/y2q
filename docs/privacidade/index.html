@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Privacidade · Y2Q</title>
+<meta name="description" content="O que o site guarda, o que terceiros veem e como conferir.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/privacidade/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/privacidade/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/privacidade/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="Privacidade · Y2Q">
+<meta property="og:description" content="O que o site guarda, o que terceiros veem e como conferir.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Principal">
+<ul>
+<li><a href="../#checker">Verificador</a></li>
+<li><a href="../#deadlines">Prazos</a></li>
+<li><a href="../#signals">Sinais</a></li>
+<li><a href="../explicadores/">Explicadores</a></li>
+<li><a href="../sobre/">Sobre</a></li>
+</ul>
+</nav>
+<a class="lang" href="../en/privacy/" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<div class="wrap wrap--text">
+<header class="article__head">
+
+<h1 class="article__title">Privacidade</h1>
+<p class="article__summary">O que o site guarda, o que terceiros veem e como conferir.</p>
+<p class="article__meta">Atualizado em <time datetime="2026-12-02">02/12/2026</time></p>
+</header>
+<div class="prose">
+<p>O Y2Q foi desenhado para saber o mínimo possível sobre quem o usa. Esta página diz o que acontece com o que você digita.</p>
+<h2 id="o-que-o-y2q-guarda">O que o Y2Q guarda</h2>
+<p>Nada. O site não tem conta, não coloca cookies e não grava o endereço que você digita, nem no navegador (sem localStorage) nem na barra de endereço. O cartão de resultado é desenhado no seu navegador e só sai dele se você baixar ou compartilhar a imagem.</p>
+<h2 id="o-que-terceiros-veem">O que terceiros veem</h2>
+<p>Cada rede é verificada de um jeito, e isso muda quem vê o quê:</p>
+<ul><li><strong>Solana e Bitcoin Taproot (bc1p):</strong> nenhuma consulta. A regra é aplicada no próprio navegador.</li><li><strong>Bitcoin (endereços que começam com 1, 3 ou bc1q):</strong> o seu navegador pergunta o histórico do endereço ao mempool.space e, se ele falhar, ao Blockstream.</li><li><strong>Ethereum (0x…):</strong> o seu navegador pergunta ao PublicNode e, se ele falhar, ao LlamaNodes e depois ao 1RPC o número de transações enviadas, o código e o saldo do endereço.</li></ul>
+<p>Esses serviços recebem o endereço e o seu número de IP, e registram ou não conforme as políticas deles. O Y2Q não controla isso. Um endereço de blockchain é público, mas quem consulta pode ligar o endereço ao seu IP. Se isso for um problema para você, não use o verificador: as regras estão no <a href="../explicadores/chave-publica-exposta/">explicador 2</a> e você pode conferi-las num explorador de blocos por conta própria.</p>
+<h2 id="hospedagem-e-contador">Hospedagem e contador</h2>
+<p>O site é servido pelo GitHub Pages, e o GitHub pode registrar o seu IP ao entregar as páginas, conforme a política dele. As fontes tipográficas são servidas pelo próprio site, sem pedir nada ao Google ou a outros serviços.</p>
+<p>Este site não usa contador de visitas nem cookies.</p>
+<h2 id="como-conferir">Como conferir</h2>
+<p>O código é aberto. As consultas de rede ficam em <code>src/assets/js/lib/exposure.js</code>, e a lista de serviços consultados, em <code>src/site.config.json</code>. A página também declara, numa política de segurança de conteúdo, os únicos endereços aos quais o navegador pode se conectar.</p>
+<h2 id="seguranca">Segurança</h2>
+<p>O Y2Q nunca pede chave privada nem frase de recuperação. Se algum site que se diga do Y2Q pedir, é falso: veja os <a href="../oficial/">links oficiais</a>.</p>
+</div>
+</div>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nada aqui é recomendação de investimento. O Y2Q é independente: Anthropic, NIST, CIRG e as demais instituições citadas aparecem só como fontes, sem endosso.</p>
+<ul class="footer__links">
+<li><a href="../oficial/">Links oficiais</a></li>
+<li><a href="../privacidade/">Privacidade</a></li>
+<li><a href="../correcoes/">Correções</a></li>
+<li><a href="../sobre/">Sobre</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Código no GitHub</a></li>
+</ul>
+<p class="footer__small">Texto sob CC BY 4.0, código sob MIT. Fatos até 01/12/2026.</p>
+</div>
+</footer>
+
+
+
+</body>
+</html>

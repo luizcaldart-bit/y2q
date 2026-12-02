@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>What Anthropic published on 30 Nov 2026, and what it does not mean · Y2Q</title>
+<meta name="description" content="Four papers on a quantum algorithm against lattices. It does not break the cryptography in use today.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/en/explainers/what-anthropic-published/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-que-a-anthropic-publicou/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/explainers/what-anthropic-published/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-que-a-anthropic-publicou/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="What Anthropic published on 30 Nov 2026, and what it does not mean · Y2Q">
+<meta property="og:description" content="Four papers on a quantum algorithm against lattices. It does not break the cryptography in use today.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../../../en/" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Main">
+<ul>
+<li><a href="../../../en/#checker">Checker</a></li>
+<li><a href="../../../en/#deadlines">Deadlines</a></li>
+<li><a href="../../../en/#signals">Signals</a></li>
+<li><a href="../../../en/explainers/">Explainers</a></li>
+<li><a href="../../../en/about/">About</a></li>
+</ul>
+</nav>
+<a class="lang" href="../../../explicadores/o-que-a-anthropic-publicou/" hreflang="pt-BR" lang="pt" aria-label="Ler esta página em português">Português</a>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<div class="wrap wrap--text">
+<header class="article__head">
+<p class="article__kicker">Explainer 1</p>
+<h1 class="article__title">What Anthropic published on 30 Nov 2026, and what it does not mean</h1>
+<p class="article__summary">Four papers on a quantum algorithm against lattices. It does not break the cryptography in use today.</p>
+<p class="article__meta">Updated on <time datetime="2026-12-02">2 Dec 2026</time> · Facts until <time datetime="2026-12-01">1 Dec 2026</time></p>
+</header>
+<div class="prose">
+<p>On 30 Nov 2026 Anthropic published four papers on a quantum algorithm against a family of math problems called lattices. The result does not break the cryptography in use today. This page separates what is proven from what is still an open question.</p>
+<h2 id="what-happened">What happened</h2>
+<ul><li>There are four papers and a formal verification in Lean 4, a language in which a program checks every step of the proofs. Everything is in <a href="https://github.com/anthropics/formal-math/tree/main/lattices" rel="noopener noreferrer">Anthropic&#39;s formal-math repository</a>.</li><li>According to the <a href="https://github.com/anthropics/formal-math/blob/main/lattices/README.md" rel="noopener noreferrer">README</a>, the results were discovered by an internal Claude research model, and the formalization was written by AI models. The 132 main statements were machine-checked.</li><li>Paper 1 describes a quasi-polynomial-time quantum algorithm for certain module lattice problems, including versions of Ring-LWE and Module-LWE. Structured lattices are the basis of ML-KEM and ML-DSA, NIST standards.</li><li>According to the <a href="https://cirg.org/statements/1/" rel="noopener noreferrer">CIRG</a>, a group of cryptographers that reviewed the material before publication, papers 2 to 4 strengthen the theoretical basis of unstructured lattices, such as FrodoKEM.</li></ul>
+<h2 id="what-it-does-not-mean">What it does not mean</h2>
+<ul><li><strong>It does not mean ML-KEM or ML-DSA were broken.</strong> The CIRG says the result &quot;falls far short&quot; of compromising the NIST standards. According to the CIRG, even 2^1000 quantum operations would be far below the cost against the lowest security levels, ML-KEM-512 and ML-DSA-44.</li><li><strong>It does not mean Bitcoin, Ethereum or Solana were hit.</strong> These networks sign with elliptic curves, not lattices. The threat to elliptic curves is a different one and comes from a different algorithm: see <a href="../why-quantum-computers-threaten-wallets/">explainer 3</a>.</li><li><strong>It is not a practical attack.</strong> It requires a large quantum computer, which does not exist at that scale. The gain shows up as the lattice degree n grows, and the standards fix n = 256 and raise the level by increasing the rank k, exactly where the attack stays exponential.</li><li><strong>It has not been reproduced by third parties yet.</strong> According to <a href="https://antihype.com.br/c/seguranca/anthropic-artigo-algoritmo-quantico-reticulados-criptografia-pos-quantica/" rel="noopener noreferrer">ANTI/HYPE</a>, no independent team has reproduced the proof of the quantum algorithm. The README itself says it is up to the reader to judge whether the formal statements say the same as the papers.</li></ul>
+<h2 id="why-it-matters-anyway">Why it matters anyway</h2>
+<p>The CIRG considers it reasonable to expect the attack to improve soon, and the open question is whether the improvement will lower the cost at real parameters. <a href="https://scottaaronson.blog/?p=10405" rel="noopener noreferrer">Scott Aaronson</a>, of the University of Texas at Austin, called the result a major advance in cryptanalysis, with no imminent danger. Cryptographer Noah Stephens-Davidowitz wrote that confidence in the standards should drop noticeably, and reports a consensus for hybrid schemes and larger parameters.</p>
+<p>The bigger message is about speed: an AI model found a new quantum algorithm and delivered a machine-verified proof. New systems need to be born ready to swap algorithms.</p>
+<h2 id="what-remains-solid">What remains solid</h2>
+<p>Hash-based signatures and symmetric cryptography do not depend on lattices. <a href="../what-the-attack-does-not-reach/">Explainer 5</a> details what holds up.</p>
+<h2 id="what-is-still-open">What is still open</h2>
+<ul><li>It is not known whether the dependence on the rank k can be reduced. For Aaronson, that is what will decide the practical impact.</li><li>The paper does not give a qubit count for the main algorithms.</li><li>Paper 1 also reaches NTRU lattices, the basis of Falcon (FN-DSA), used by Algorand. The concrete effect on Falcon has not been quantified.</li></ul>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://github.com/anthropics/formal-math/tree/main/lattices" rel="noopener noreferrer">Anthropic, formal-math: the four papers and the README</a></li><li><a href="https://cirg.org/statements/1/" rel="noopener noreferrer">CIRG, statement on the results</a></li><li><a href="https://scottaaronson.blog/?p=10405" rel="noopener noreferrer">Scott Aaronson, comment on the result</a></li><li><a href="https://antihype.com.br/c/seguranca/anthropic-artigo-algoritmo-quantico-reticulados-criptografia-pos-quantica/" rel="noopener noreferrer">ANTI/HYPE, coverage in Portuguese</a></li><li><a href="https://blog.cloudflare.com/pq-is-still-safe/" rel="noopener noreferrer">Cloudflare, &quot;PQ is still safe&quot;, 1 Dec 2026</a></li></ul>
+</div>
+</div>
+</article>
+<nav class="pager wrap wrap--text" aria-label="Eight short explainers">
+<ul>
+<li></li>
+<li class="pager__next"><a href="../../../en/explainers/exposed-public-key/" rel="next"><span>Next explainer</span>&quot;Exposed public key: what it is and how to check your address&quot;</a></li>
+</ul>
+<p class="pager__cta"><a class="btn btn--primary" href="../../../en/#checker">Check an address</a> <a class="more" href="../../../en/explainers/">All explainers</a></p>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nothing here is investment advice. Y2Q is independent: Anthropic, NIST, the CIRG and the other institutions cited appear only as sources, with no endorsement.</p>
+<ul class="footer__links">
+<li><a href="../../../en/official/">Official links</a></li>
+<li><a href="../../../en/privacy/">Privacy</a></li>
+<li><a href="../../../en/corrections/">Corrections</a></li>
+<li><a href="../../../en/about/">About</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Code on GitHub</a></li>
+</ul>
+<p class="footer__small">Text under CC BY 4.0, code under MIT. Facts until 1 Dec 2026.</p>
+</div>
+</footer>
+
+
+
+</body>
+</html>

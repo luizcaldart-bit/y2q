@@ -1,0 +1,32 @@
+name: Verificar e gerar o site
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "scripts/**", "test/**", "package.json"]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run validate
+      - run: npm test
+      - run: npm run build
+      - name: Publicar docs/ regenerada
+        if: github.event_name == 'push'
+        run: |
+          if [ -n "$(git status --porcelain docs)" ]; then
+            git config user.name "y2q-build"
+            git config user.email "actions@users.noreply.github.com"
+            git add docs
+            git commit -m "Gera docs/ [skip ci]"
+            git push
+          fi

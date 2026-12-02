@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>O que o ataque de 30/11 não alcança · Y2Q</title>
+<meta name="description" content="Hash, provas STARK e criptografia simétrica seguem firmes. O mapa do que quebra, do que balança e do que resiste.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-que-o-ataque-nao-alcanca/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-que-o-ataque-nao-alcanca/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/explainers/what-the-attack-does-not-reach/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/explicadores/o-que-o-ataque-nao-alcanca/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="O que o ataque de 30/11 não alcança · Y2Q">
+<meta property="og:description" content="Hash, provas STARK e criptografia simétrica seguem firmes. O mapa do que quebra, do que balança e do que resiste.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../../" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Principal">
+<ul>
+<li><a href="../../#checker">Verificador</a></li>
+<li><a href="../../#deadlines">Prazos</a></li>
+<li><a href="../../#signals">Sinais</a></li>
+<li><a href="../../explicadores/">Explicadores</a></li>
+<li><a href="../../sobre/">Sobre</a></li>
+</ul>
+</nav>
+<a class="lang" href="../../en/explainers/what-the-attack-does-not-reach/" hreflang="en" lang="en" aria-label="Read this page in English">English</a>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<div class="wrap wrap--text">
+<header class="article__head">
+<p class="article__kicker">Explicador 5</p>
+<h1 class="article__title">O que o ataque de 30/11 não alcança</h1>
+<p class="article__summary">Hash, provas STARK e criptografia simétrica seguem firmes. O mapa do que quebra, do que balança e do que resiste.</p>
+<p class="article__meta">Atualizado em <time datetime="2026-12-02">02/12/2026</time> · Fatos até <time datetime="2026-12-01">01/12/2026</time></p>
+</header>
+<div class="prose">
+<p>O padrão de 2026 é erosão de margens, não colapso. Curvas elípticas e RSA quebram diante de um computador quântico grande. Reticulados estruturados resistem hoje, mas com uma nova dúvida de longo prazo. Hash, criptografia simétrica, reticulados sem estrutura e códigos corretores de erro seguem firmes. Até 01/12/2026, nada publicado quebra RSA-2048, curvas elípticas, ML-KEM ou ML-DSA nos tamanhos em uso.</p>
+<h2 id="o-mapa">O mapa</h2>
+<div class="table"><table><thead><tr><th scope="col">Família</th><th scope="col">Exemplos</th><th scope="col">Veredito</th><th scope="col">Por quê</th></tr></thead><tbody><tr><th scope="row" data-label="Família">Fatoração e logaritmo discreto</th><td data-label="Exemplos">RSA; ECDSA (Bitcoin, Ethereum); Ed25519 (Solana); P-256 (passkeys)</td><td data-label="Veredito">Quebra</td><td data-label="Por quê">O algoritmo de Shor resolve, com um computador quântico grande</td></tr><tr><th scope="row" data-label="Família">Pareamentos</th><td data-label="Exemplos">BLS (validadores da Ethereum), KZG, provas SNARK Groth16 e PLONK-KZG</td><td data-label="Veredito">Quebra</td><td data-label="Por quê">Dependem de curvas elípticas</td></tr><tr><th scope="row" data-label="Família">Reticulado estruturado de módulo</th><td data-label="Exemplos">ML-KEM, ML-DSA</td><td data-label="Veredito">Balança, mas resiste hoje</td><td data-label="Por quê">Ataque quântico galáctico, com ganho só quando o grau n cresce</td></tr><tr><th scope="row" data-label="Família">Reticulado NTRU</th><td data-label="Exemplos">Falcon (FN-DSA)</td><td data-label="Veredito">Balança mais (leitura a confirmar com criptógrafo)</td><td data-label="Por quê">Usa grau 512 ou 1.024, onde o ganho do ataque cresce</td></tr><tr><th scope="row" data-label="Família">Isomorfismo de reticulados</th><td data-label="Exemplos">HAWK</td><td data-label="Veredito">Descartado</td><td data-label="Por quê">Ataque clássico de um modelo de IA; saiu do processo do NIST em 29/07/2026</td></tr><tr><th scope="row" data-label="Família">Reticulado sem estrutura</th><td data-label="Exemplos">FrodoKEM</td><td data-label="Veredito">Resiste</td><td data-label="Por quê">Nenhuma melhora quântica, e os artigos 2 a 4 reforçam a base</td></tr><tr><th scope="row" data-label="Família">Hash, assinaturas</th><td data-label="Exemplos">SLH-DSA, XMSS, LMS, WOTS+</td><td data-label="Veredito">Resiste</td><td data-label="Por quê">Só sofre com o algoritmo de Grover, compensado com hash de 256 bits</td></tr><tr><th scope="row" data-label="Família">Hash, provas</th><td data-label="Exemplos">STARK</td><td data-label="Veredito">Resiste</td><td data-label="Por quê">Usam só funções hash</td></tr><tr><th scope="row" data-label="Família">Códigos corretores de erro</th><td data-label="Exemplos">HQC, Classic McEliece</td><td data-label="Veredito">Resiste</td><td data-label="Por quê">Matemática distinta; o HQC é o reserva do NIST</td></tr><tr><th scope="row" data-label="Família">Simétrica</th><td data-label="Exemplos">AES-256, SHA-256, SHA-3</td><td data-label="Veredito">Resiste</td><td data-label="Por quê">O algoritmo de Grover só corta os bits pela metade</td></tr></tbody></table></div>
+<p>Fontes da tabela: <a href="https://cirg.org/statements/1/" rel="noopener noreferrer">CIRG</a>, <a href="https://arxiv.org/abs/2603.28846" rel="noopener noreferrer">Google, arXiv 2603.28846</a>, <a href="https://starkware.co/blog/starknets-quantum-edge-starks-and-native-account-abstraction/" rel="noopener noreferrer">StarkWare</a>, <a href="https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF" rel="noopener noreferrer">NSA CNSA 2.0</a>, <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener noreferrer">NIST</a>, <a href="https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html" rel="noopener noreferrer">The Hacker News</a>.</p>
+<h2 id="o-que-isso-nao-significa">O que isso não significa</h2>
+<ul><li><strong>&quot;Resiste&quot; não é &quot;garantido&quot;.</strong> Significa que não se conhece ataque que funcione, hoje. Veja o <a href="../o-que-a-prova-de-quantico-nao-quer-dizer/">explicador 8</a>.</li><li><strong>Híbrido não protege contra o computador quântico por si só.</strong> O híbrido pós-quântico mais curva elíptica, como o X25519MLKEM768 que o Chrome usa desde a versão 131, protege contra uma falha clássica do esquema novo. Contra um computador quântico, a curva elíptica cai do mesmo jeito.</li></ul>
+<h2 id="o-que-os-criptografos-recomendam">O que os criptógrafos recomendam</h2>
+<p>O CIRG fez seis recomendações:</p>
+<ol><li>Continuar a migração pós-quântica, porque adiar prolonga a dependência de RSA e curvas elípticas.</li><li>Escolher o nível de segurança mais alto que cada aplicação aguenta.</li><li>Combinar esquemas de bases matemáticas diferentes (híbridos).</li><li>Projetar sistemas ágeis, em que um esquema se troca depressa.</li><li>Padronizar mais sistemas de chave pública de desenhos diversos, mesmo com perda de eficiência.</li><li>Laboratórios de IA devem compartilhar o que tentaram, o que resistiu e quanto esforço gastaram.</li></ol>
+<h2 id="fontes">Fontes</h2>
+<ul><li><a href="https://cirg.org/statements/1/" rel="noopener noreferrer">CIRG, declaração sobre os resultados</a></li><li><a href="https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF" rel="noopener noreferrer">NSA, CNSA 2.0</a></li><li><a href="https://starkware.co/blog/starknets-quantum-edge-starks-and-native-account-abstraction/" rel="noopener noreferrer">StarkWare, Starknet e provas STARK</a></li><li><a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption" rel="noopener noreferrer">NIST, seleção do HQC</a></li><li><a href="https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html" rel="noopener noreferrer">The Hacker News, HAWK-256</a></li></ul>
+</div>
+</div>
+</article>
+<nav class="pager wrap wrap--text" aria-label="Oito explicadores curtos">
+<ul>
+<li class="pager__prev"><a href="../../explicadores/o-calendario-do-nist-2030-e-2035/" rel="prev"><span>Explicador anterior</span>&quot;O calendário do NIST: 2030 e 2035&quot;</a></li>
+<li class="pager__next"><a href="../../explicadores/como-as-redes-planejam-migrar/" rel="next"><span>Próximo explicador</span>Como Bitcoin, Ethereum e Solana planejam migrar</a></li>
+</ul>
+<p class="pager__cta"><a class="btn btn--primary" href="../../#checker">Verificar um endereço</a> <a class="more" href="../../explicadores/">Todos os explicadores</a></p>
+</nav>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nada aqui é recomendação de investimento. O Y2Q é independente: Anthropic, NIST, CIRG e as demais instituições citadas aparecem só como fontes, sem endosso.</p>
+<ul class="footer__links">
+<li><a href="../../oficial/">Links oficiais</a></li>
+<li><a href="../../privacidade/">Privacidade</a></li>
+<li><a href="../../correcoes/">Correções</a></li>
+<li><a href="../../sobre/">Sobre</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Código no GitHub</a></li>
+</ul>
+<p class="footer__small">Texto sob CC BY 4.0, código sob MIT. Fatos até 01/12/2026.</p>
+</div>
+</footer>
+
+
+
+</body>
+</html>

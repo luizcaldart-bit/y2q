@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; img-src &#39;self&#39; data: blob:; font-src &#39;self&#39;; connect-src &#39;self&#39; https://mempool.space https://blockstream.info https://ethereum-rpc.publicnode.com https://eth.llamarpc.com https://1rpc.io; base-uri &#39;none&#39;; form-action &#39;none&#39;; manifest-src &#39;self&#39;">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Y2Q: the quantum-risk clock for crypto</title>
+<meta name="description" content="Y2Q shows dated, sourced facts about quantum risk for Bitcoin, Ethereum and Solana, and checks in seconds whether an address has already left its public key in view. Free, no account, no cookies.">
+<link rel="canonical" href="https://luizcaldart-bit.github.io/y2q/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://luizcaldart-bit.github.io/y2q/">
+<link rel="alternate" hreflang="en" href="https://luizcaldart-bit.github.io/y2q/en/">
+<link rel="alternate" hreflang="x-default" href="https://luizcaldart-bit.github.io/y2q/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Y2Q">
+<meta property="og:title" content="Y2Q: the quantum-risk clock for crypto">
+<meta property="og:description" content="Y2Q shows dated, sourced facts about quantum risk for Bitcoin, Ethereum and Solana, and checks in seconds whether an address has already left its public key in view. Free, no account, no cookies.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://luizcaldart-bit.github.io/y2q/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+
+</head>
+<body class="is-home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap site-header__in">
+<a class="brand" href="../en/" aria-label="Y2Q"><span class="brand__mark" aria-hidden="true">Y2Q</span></a>
+<nav class="nav" aria-label="Main">
+<ul>
+<li><a href="../en/#checker">Checker</a></li>
+<li><a href="../en/#deadlines">Deadlines</a></li>
+<li><a href="../en/#signals">Signals</a></li>
+<li><a href="../en/explainers/">Explainers</a></li>
+<li><a href="../en/about/">About</a></li>
+</ul>
+</nav>
+<a class="lang" href="../" hreflang="pt-BR" lang="pt" aria-label="Ler esta página em português">Português</a>
+</div>
+</header>
+<main id="main">
+<section class="hero" id="checker" aria-labelledby="hero-title">
+<div class="wrap">
+<h1 id="hero-title" class="hero__title">Has your wallet shown its public key yet?</h1>
+<p class="hero__lead">Paste a Bitcoin, Ethereum or Solana address. Y2Q tells you in seconds whether its public key is already in view, with no account and without storing the address.</p>
+<form id="checker-form" class="checker" novalidate hidden>
+<label class="checker__label" for="addr">Public address</label>
+<div class="checker__field">
+<input id="addr" name="addr" type="text" class="checker__input" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="bc1q…, 1…, 3…, 0x… or a Solana address" aria-describedby="addr-error addr-hint" aria-invalid="false">
+<button type="submit" class="btn btn--primary">Check</button>
+</div>
+<p id="addr-error" class="checker__error" hidden></p>
+<p class="checker__examples" id="addr-hint">No address at hand? Try an example:
+<button type="button" class="linklike" data-example="TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA">Solana address</button>
+<button type="button" class="linklike" data-example="bc1p0xlxvlhemja6c4dqv22uapctqupfhlxm9h8z3k2e72q4k9hcz7vqzk5jj0">Bitcoin Taproot</button>
+</p>
+<p class="checker__safety"><strong>Never type a recovery phrase or a private key. Y2Q only needs the public address.</strong></p>
+<p class="checker__privacy">For Bitcoin (except Taproot) and Ethereum, your browser queries third-party public services, which see the address. Details on the privacy page. <a href="../en/privacy/">Privacy</a></p>
+</form>
+<noscript><p class="checker__noscript">The checker needs JavaScript enabled in your browser. Without it, the rules are in explainer 2.</p></noscript>
+<div id="result" class="result" aria-live="polite" tabindex="-1"></div>
+</div>
+</section>
+<section class="section" id="deadlines" aria-labelledby="deadlines-title">
+<div class="wrap">
+<h2 id="deadlines-title" class="section__title">Two NIST deadlines, not a forecast</h2>
+<p class="section__lead">NIST, the US standards agency, set the end of 2030 to deprecate RSA and elliptic curves, and the end of 2035 to disallow them in its standards. Bitcoin, Ethereum and Solana wallets use elliptic curves.</p>
+<svg class="ruler" width="100%" height="104" role="img" aria-label="Timeline ruler from 2026 to 2035">
+<line class="ruler__base" x1="0" x2="100%" y1="63" y2="63"/>
+<line class="ruler__done" id="ruler-done" x1="0" x2="9.19%" y1="63" y2="63"/>
+<line class="ruler__tick" x1="0%" x2="0%" y1="58" y2="68"/><line class="ruler__tick" x1="10%" x2="10%" y1="58" y2="68"/><line class="ruler__tick" x1="20%" x2="20%" y1="58" y2="68"/><line class="ruler__tick" x1="30%" x2="30%" y1="58" y2="68"/><line class="ruler__tick" x1="40%" x2="40%" y1="58" y2="68"/><line class="ruler__tick" x1="50%" x2="50%" y1="58" y2="68"/><line class="ruler__tick" x1="60%" x2="60%" y1="58" y2="68"/><line class="ruler__tick" x1="70%" x2="70%" y1="58" y2="68"/><line class="ruler__tick" x1="80%" x2="80%" y1="58" y2="68"/><line class="ruler__tick" x1="90%" x2="90%" y1="58" y2="68"/><line class="ruler__tick" x1="100%" x2="100%" y1="58" y2="68"/>
+<line class="ruler__flag" x1="50.00%" x2="50.00%" y1="22" y2="63"/>
+<text class="ruler__flagtext" x="50.00%" y="14" text-anchor="middle">End of 2030</text>
+<line class="ruler__flag" x1="100%" x2="100%" y1="22" y2="63"/>
+<text class="ruler__flagtext" x="100%" y="14" text-anchor="end">End of 2035</text>
+<g id="ruler-today">
+<line class="ruler__now" id="ruler-now" x1="9.19%" x2="9.19%" y1="40" y2="63"/>
+<text class="ruler__nowtext" id="ruler-now-text" x="9.19%" dx="6" y="36">today</text>
+</g>
+<text class="ruler__year" x="5%" y="86" text-anchor="middle">2026</text><text class="ruler__year" x="15%" y="86" text-anchor="middle">2027</text><text class="ruler__year" x="25%" y="86" text-anchor="middle">2028</text><text class="ruler__year" x="35%" y="86" text-anchor="middle">2029</text><text class="ruler__year" x="45%" y="86" text-anchor="middle">2030</text><text class="ruler__year" x="55%" y="86" text-anchor="middle">2031</text><text class="ruler__year" x="65%" y="86" text-anchor="middle">2032</text><text class="ruler__year" x="75%" y="86" text-anchor="middle">2033</text><text class="ruler__year" x="85%" y="86" text-anchor="middle">2034</text><text class="ruler__year" x="95%" y="86" text-anchor="middle">2035</text>
+</svg>
+<div class="milestones">
+<div class="milestone" data-target="2030-12-31T23:59:59Z">
+<h3 class="milestone__title">End of 2030</h3>
+<p class="milestone__num"><span class="milestone__days" data-unit="days">1,490</span> <span class="milestone__unit">days</span></p>
+<p class="milestone__clock" aria-hidden="true"><span data-unit="hours">10</span>h <span data-unit="minutes">20</span>min <span data-unit="seconds">25</span>s <span class="milestone__until">until Dec 31 (UTC)</span></p>
+<p class="milestone__passed" data-passed hidden>deadline passed</p>
+<p class="milestone__text">NIST starts deprecating RSA and elliptic curves.</p>
+</div>
+<div class="milestone" data-target="2035-12-31T23:59:59Z">
+<h3 class="milestone__title">End of 2035</h3>
+<p class="milestone__num"><span class="milestone__days" data-unit="days">3,316</span> <span class="milestone__unit">days</span></p>
+<p class="milestone__clock" aria-hidden="true"><span data-unit="hours">10</span>h <span data-unit="minutes">20</span>min <span data-unit="seconds">25</span>s <span class="milestone__until">until Dec 31 (UTC)</span></p>
+<p class="milestone__passed" data-passed hidden>deadline passed</p>
+<p class="milestone__text">NIST disallows RSA and elliptic curves in its standards.</p>
+</div>
+</div>
+<p class="caveat">These are rule deadlines, not the date a capable quantum computer will exist. Nobody has published that date, and Y2Q does not claim one.</p>
+<p><a class="more" href="../en/explainers/the-nist-calendar-2030-and-2035/">Read the explainer on the calendar</a></p>
+</div>
+</section>
+<section class="section" id="signals" aria-labelledby="signals-title">
+<div class="wrap">
+<h2 id="signals-title" class="section__title">Five signals, each with a source and a date</h2>
+<p class="section__lead">The panel does not predict Q-Day. It shows dated facts, with sources, updated by hand in a public file. Every correction goes into an open log.</p>
+<div class="signals">
+<article class="sig sig--bar" id="sig-logical-qubits" aria-labelledby="sig-logical-qubits-t">
+<div class="sig__head">
+<h3 id="sig-logical-qubits-t" class="sig__title">Logical qubits demonstrated</h3>
+<p class="sig__figure"><span class="sig__headline">70</span> <span class="sig__unit">logical qubits</span></p>
+<p class="sig__label">2026 record (IBM and University of Chicago)</p>
+</div>
+<div class="sig__body">
+<svg class="bar" width="100%" height="40" aria-hidden="true" focusable="false">
+<rect class="bar__track" x="0" y="15" width="100%" height="10" rx="5"/>
+<rect class="bar__fill" x="0" y="15" width="5.40%" height="10" rx="5"/>
+<line class="bar__ref" x1="92.59%" x2="92.59%" y1="5" y2="35"/>
+</svg>
+<p class="sig__ref">Estimate for the 256-bit curve: fewer than 1,200 <span class="tag">about 17 times short</span></p>
+<p class="sig__note">That is a factor of about 17 in logical qubits (1,200 ÷ 70, Y2Q arithmetic). Quantinuum reported 99.9995% logical fidelity on 19 Oct 2026 and projects a fault-tolerant machine by 2029 (HPCwire).</p>
+<p class="sig__limit"><strong>What this signal does not show.</strong> Logical qubits are what matters for the attack; do not compare with physical-qubit counts in announcements.</p>
+<p class="sig__src">Source: <a href="https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits" rel="noopener noreferrer">IBM</a> <span class="sig__date">Data from <time datetime="2026-07-30">30 Jul 2026</time></span></p>
+</div>
+</article>
+<article class="sig sig--facts" id="sig-curve-estimate" aria-labelledby="sig-curve-estimate-t">
+<div class="sig__head">
+<h3 id="sig-curve-estimate-t" class="sig__title">Estimated resources to break the 256-bit curve</h3>
+<p class="sig__figure"><span class="sig__headline">&lt; 1,200</span> <span class="sig__unit">logical qubits</span></p>
+<p class="sig__label">Bitcoin, Ethereum and Solana sign with elliptic curves</p>
+</div>
+<div class="sig__body">
+<dl class="facts"><div><dt>Logical qubits</dt><dd>fewer than 1,200</dd></div><div><dt>Toffoli gates</dt><dd>fewer than 90 million</dd></div><div><dt>Physical qubits</dt><dd>fewer than 500,000</dd></div><div><dt>Run time</dt><dd>minutes</dd></div></dl>
+<p class="sig__note">Estimate by Google researchers and collaborators, dated 30 Mar 2026, for superconducting chips with a 10^-3 error rate. For RSA-2048, Gidney estimated in May 2025 fewer than 1 million noisy qubits and less than a week.</p>
+<p class="sig__limit"><strong>What this signal does not show.</strong> A resource estimate is not a date: it says what the attack costs, not when someone will have the machine.</p>
+<p class="sig__src">Source: <a href="https://arxiv.org/abs/2603.28846" rel="noopener noreferrer">arXiv 2603.28846</a>, <a href="https://arxiv.org/abs/2505.15917" rel="noopener noreferrer">arXiv 2505.15917</a> <span class="sig__date">Data from <time datetime="2026-03-30">30 Mar 2026</time></span></p>
+</div>
+</article>
+<article class="sig sig--status" id="sig-ai-results" aria-labelledby="sig-ai-results-t">
+<div class="sig__head">
+<h3 id="sig-ai-results-t" class="sig__title">AI results against cryptography</h3>
+<p class="sig__figure"><span class="sig__headline">Erosion, not collapse</span></p>
+<p class="sig__label">Status on 1 Dec 2026</p>
+</div>
+<div class="sig__body">
+<ul class="status"><li class="status__row status__row--intact">
+<span class="status__icon"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span>
+<span class="status__main"><span class="status__name">RSA-2048</span><span class="status__text">No published break</span></span>
+<span class="status__state">No published break<time class="status__date" datetime="2026-12-01">1 Dec 2026</time></span>
+</li><li class="status__row status__row--intact">
+<span class="status__icon"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span>
+<span class="status__main"><span class="status__name">Elliptic curves (ECDSA, Ed25519)</span><span class="status__text">No published break</span></span>
+<span class="status__state">No published break<time class="status__date" datetime="2026-12-01">1 Dec 2026</time></span>
+</li><li class="status__row status__row--intact">
+<span class="status__icon"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span>
+<span class="status__main"><span class="status__name">ML-KEM and ML-DSA, sizes in use</span><span class="status__text">No published break</span></span>
+<span class="status__state">No published break<time class="status__date" datetime="2026-12-01">1 Dec 2026</time></span>
+</li><li class="status__row status__row--broken">
+<span class="status__icon"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span>
+<span class="status__main"><span class="status__name">HAWK-256</span><span class="status__text">Broken by AI, out of the NIST process</span></span>
+<span class="status__state">Broken<time class="status__date" datetime="2026-07-29">29 Jul 2026</time></span>
+</li><li class="status__row status__row--reduced">
+<span class="status__icon"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></span>
+<span class="status__main"><span class="status__name">RSA-896</span><span class="status__text">Factored with AI help (classical record)</span></span>
+<span class="status__state">Classical record<time class="status__date" datetime="2026-09-19">19 Sep 2026</time></span>
+</li><li class="status__row status__row--rumor">
+<span class="status__icon"><svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7M12 17.2v.01"/></svg></span>
+<span class="status__main"><span class="status__name">RSA-2048 broken by AI</span><span class="status__text">Rumor, no proof</span></span>
+<span class="status__state">Rumor<time class="status__date" datetime="2026-11">Nov 2026</time></span>
+</li></ul>
+<p class="sig__note">In 2026 AI broke a candidate outside the standards (HAWK) and helped with a classical factoring record (RSA-896). The standards in use have no published break.</p>
+<p class="sig__limit"><strong>What this signal does not show.</strong> Preprints and announcements have not yet had third-party review. The full timeline is in explainer 7.</p>
+<p class="sig__src">Source: <a href="https://antihype.com.br/historias/ia-contra-a-criptografia-rsa/" rel="noopener noreferrer">ANTI/HYPE</a>, <a href="https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html" rel="noopener noreferrer">The Hacker News</a> <span class="sig__date">Data from <time datetime="2026-12-01">1 Dec 2026</time></span></p>
+</div>
+</article>
+<article class="sig sig--ladder" id="sig-network-migration" aria-labelledby="sig-network-migration-t">
+<div class="sig__head">
+<h3 id="sig-network-migration-t" class="sig__title">Network migration</h3>
+<p class="sig__figure"><span class="sig__headline">None is post-quantum end to end</span></p>
+<p class="sig__label">Status on 1 Dec 2026</p>
+</div>
+<div class="sig__body">
+<ul class="ladder"><li class="ladder__row">
+<span class="ladder__name">Bitcoin</span>
+<span class="ladder__pips" aria-hidden="true"><i class="pip pip--on"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span>
+<span class="ladder__stage">Plan or draft</span>
+<span class="ladder__text">BIP-360 and BIP-361, drafts</span>
+</li><li class="ladder__row">
+<span class="ladder__name">Ethereum</span>
+<span class="ladder__pips" aria-hidden="true"><i class="pip pip--on"></i><i class="pip pip--on"></i><i class="pip"></i><i class="pip"></i></span>
+<span class="ladder__stage">In testing</span>
+<span class="ladder__text">Testnets; forks through about 2029</span>
+</li><li class="ladder__row">
+<span class="ladder__name">Solana</span>
+<span class="ladder__pips" aria-hidden="true"><i class="pip pip--on"></i><i class="pip pip--on"></i><i class="pip pip--on"></i><i class="pip"></i></span>
+<span class="ladder__stage">In production, optional</span>
+<span class="ladder__text">Winternitz vault (hash); Falcon with no dates</span>
+</li><li class="ladder__row">
+<span class="ladder__name">Algorand</span>
+<span class="ladder__pips" aria-hidden="true"><i class="pip pip--on"></i><i class="pip pip--on"></i><i class="pip pip--on"></i><i class="pip"></i></span>
+<span class="ladder__stage">In production, optional</span>
+<span class="ladder__text">Falcon-1024 accounts since Aug 2026</span>
+</li><li class="ladder__row">
+<span class="ladder__name">Sui</span>
+<span class="ladder__pips" aria-hidden="true"><i class="pip pip--on"></i><i class="pip"></i><i class="pip"></i><i class="pip"></i></span>
+<span class="ladder__stage">Plan or draft</span>
+<span class="ladder__text">SLH-DSA vaults in 2026; ML-DSA-65 in Q1 2027</span>
+</li></ul>
+<p class="sig__note">The four-stage classification is Y2Q&#39;s, made from each network&#39;s sources (explainer 6). No major network has reached the last stage.</p>
+<p class="sig__limit"><strong>What this signal does not show.</strong> In production and optional does not mean your balance is protected: it depends on the account using the new scheme.</p>
+<p class="sig__src">Source: <a href="https://pq.ethereum.org/" rel="noopener noreferrer">pq.ethereum.org</a>, <a href="https://algorand.co/blog/algorand-targets-broad-quantum-resilience-by-2027" rel="noopener noreferrer">Algorand</a> <span class="sig__date">Data from <time datetime="2026-12-01">1 Dec 2026</time></span></p>
+</div>
+</article>
+<article class="sig sig--range" id="sig-probability" aria-labelledby="sig-probability-t">
+<div class="sig__head">
+<h3 id="sig-probability-t" class="sig__title">Chance of a capable quantum computer</h3>
+<p class="sig__figure"><span class="sig__headline">28% to 49%</span> <span class="sig__unit">within 10 years</span></p>
+<p class="sig__label">Expert survey, Global Risk Institute, 2025</p>
+</div>
+<div class="sig__body">
+<ul class="ranges"><li class="ranges__row">
+<span class="ranges__label">Within 10 years</span>
+<svg class="ranges__bar" width="100%" height="18" aria-hidden="true" focusable="false"><rect class="bar__track" x="0" y="4" width="100%" height="10" rx="5"/><rect class="bar__fill" x="28%" y="4" width="21%" height="10" rx="5"/></svg>
+<span class="ranges__value">28–49%</span>
+</li><li class="ranges__row">
+<span class="ranges__label">Within 15 years</span>
+<svg class="ranges__bar" width="100%" height="18" aria-hidden="true" focusable="false"><rect class="bar__track" x="0" y="4" width="100%" height="10" rx="5"/><rect class="bar__fill" x="51%" y="4" width="19%" height="10" rx="5"/></svg>
+<span class="ranges__value">51–70%</span>
+</li></ul>
+<p class="sig__note">The Ethereum Foundation projects that machine between the early and mid 2030s (pq.ethereum.org).</p>
+<p class="sig__limit"><strong>What this signal does not show.</strong> It is an expert opinion survey, not a forecast: Y2Q does not state a date for Q-Day.</p>
+<p class="sig__src">Source: <a href="https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/" rel="noopener noreferrer">Global Risk Institute</a> <span class="sig__date">Data from <time datetime="2025">2025</time></span></p>
+</div>
+</article>
+</div>
+<p class="signals__foot">Panel updated on <time datetime="2026-12-02">2 Dec 2026</time>. <a href="../en/corrections/">See the corrections log</a></p>
+</div>
+</section>
+<section class="section" id="explainers" aria-labelledby="explainers-title">
+<div class="wrap">
+<h2 id="explainers-title" class="section__title">Eight short explainers</h2>
+<p class="section__lead">Each one has a primary source and a date. The first four give the context for the checker and the panel.</p>
+<ol class="elist">
+<li class="elist__item"><a class="elist__link" href="../en/explainers/what-anthropic-published/"><span class="elist__n" aria-hidden="true">1</span><span class="elist__text"><span class="elist__title">What Anthropic published on 30 Nov 2026, and what it does not mean</span><span class="elist__sum">Four papers on a quantum algorithm against lattices. It does not break the cryptography in use today.</span></span></a></li>
+<li class="elist__item"><a class="elist__link" href="../en/explainers/exposed-public-key/"><span class="elist__n" aria-hidden="true">2</span><span class="elist__text"><span class="elist__title">&quot;Exposed public key: what it is and how to check your address&quot;</span><span class="elist__sum">When a wallet&#39;s public key becomes visible, and why that matters for quantum risk.</span></span></a></li>
+<li class="elist__item"><a class="elist__link" href="../en/explainers/why-quantum-computers-threaten-wallets/"><span class="elist__n" aria-hidden="true">3</span><span class="elist__text"><span class="elist__title">Why a large quantum computer threatens wallet signatures</span><span class="elist__sum">Shor&#39;s algorithm, elliptic curves and the resource estimates, with the distance from today.</span></span></a></li>
+<li class="elist__item"><a class="elist__link" href="../en/explainers/the-nist-calendar-2030-and-2035/"><span class="elist__n" aria-hidden="true">4</span><span class="elist__text"><span class="elist__title">&quot;The NIST calendar: 2030 and 2035&quot;</span><span class="elist__sum">The two official deadlines to move away from RSA and elliptic curves, and why they are not a Q-Day forecast.</span></span></a></li>
+<li class="elist__item"><a class="elist__link" href="../en/explainers/what-the-attack-does-not-reach/"><span class="elist__n" aria-hidden="true">5</span><span class="elist__text"><span class="elist__title">What the 30 Nov attack does not reach</span><span class="elist__sum">Hash, STARK proofs and symmetric cryptography hold up. The map of what breaks, what wobbles and what resists.</span></span></a></li>
+<li class="elist__item"><a class="elist__link" href="../en/explainers/how-networks-plan-to-migrate/"><span class="elist__n" aria-hidden="true">6</span><span class="elist__text"><span class="elist__title">How Bitcoin, Ethereum and Solana plan to migrate</span><span class="elist__sum">No major network is post-quantum end to end. What is in production and what is only a plan.</span></span></a></li>
+<li class="elist__item"><a class="elist__link" href="../en/explainers/ai-and-cryptography-in-2026/"><span class="elist__n" aria-hidden="true">7</span><span class="elist__text"><span class="elist__title">&quot;AI and cryptography in 2026: what is proven and what is rumor&quot;</span><span class="elist__sum">The year&#39;s timeline, with the status of each story: confirmed, announced, rumor.</span></span></a></li>
+<li class="elist__item"><a class="elist__link" href="../en/explainers/what-quantum-proof-does-not-mean/"><span class="elist__n" aria-hidden="true">8</span><span class="elist__text"><span class="elist__title">What &quot;quantum-proof&quot; does not mean</span><span class="elist__sum">Why nobody can promise it, and how to recognize a &quot;quantum&quot; scam.</span></span></a></li>
+</ol>
+</div>
+</section>
+<section class="section section--last" id="principles" aria-labelledby="principles-title">
+<div class="wrap">
+<h2 id="principles-title" class="section__title">How Y2Q works</h2>
+<ul class="principles">
+<li><strong>Fact before opinion.</strong> Every number has a date and a source, and what is Y2Q&#39;s own reading is marked as such.</li>
+<li><strong>No date forecast.</strong> The panel does not claim when Q-Day will be, and never says something is safe from quantum computers.</li>
+<li><strong>No account, no cookies.</strong> The address you type is not stored, and the site sets no cookies in your browser.</li>
+<li><strong>Open code.</strong> Anyone can check what the site does and propose corrections on GitHub.</li>
+<li><strong>No investment advice.</strong> Y2Q informs. It does not tell you what to buy, sell or move.</li>
+</ul>
+<p><a class="more" href="../en/about/">About Y2Q</a></p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<p class="footer__disclaimer">Nothing here is investment advice. Y2Q is independent: Anthropic, NIST, the CIRG and the other institutions cited appear only as sources, with no endorsement.</p>
+<ul class="footer__links">
+<li><a href="../en/official/">Official links</a></li>
+<li><a href="../en/privacy/">Privacy</a></li>
+<li><a href="../en/corrections/">Corrections</a></li>
+<li><a href="../en/about/">About</a></li>
+<li><a href="https://github.com/luizcaldart-bit/y2q" rel="noopener noreferrer">Code on GitHub</a></li>
+</ul>
+<p class="footer__small">Text under CC BY 4.0, code under MIT. Facts until 1 Dec 2026.</p>
+</div>
+</footer>
+<script type="application/json" id="y2q-data">{"lang":"en","locale":"en-US","siteUrl":"https://luizcaldart-bit.github.io/y2q/en/","explainerPath":"explainers/exposed-public-key/","ui":{"checker":{"label":"Public address","placeholder":"bc1q…, 1…, 3…, 0x… or a Solana address","submit":"Check","clear":"Clear","examplesLead":"No address at hand? Try an example:","exampleSolana":"Solana address","exampleTaproot":"Bitcoin Taproot","safety":"Never type a recovery phrase or a private key. Y2Q only needs the public address.","privacy":"For Bitcoin (except Taproot) and Ethereum, your browser queries third-party public services, which see the address. Details on the privacy page.","privacyLink":"Privacy","checking":"Querying the network…","errors":{"empty":"Paste an address to check.","name":"Names such as .eth are not accepted. Paste the address that starts with 0x.","eth_length":"Ethereum addresses are 0x followed by 40 characters (digits 0 to 9 and letters a to f). Check that the address is complete.","bad_checksum":"The address has a typo: its check code does not match. Copy it again, without deleting or adding characters.","testnet":"This address belongs to a test network, not the main network.","unsupported_witness":"This Bitcoin address uses a format Y2Q does not recognize yet.","unknown":"I did not recognize this format. Y2Q accepts Bitcoin addresses (starting with 1, 3 or bc1), Ethereum (0x…) and Solana (32 to 44 letters and digits)."},"noscript":"The checker needs JavaScript enabled in your browser. Without it, the rules are in explainer 2."},"result":{"heading":"Result","network":"Network","why":"Why","means":"What it means","checkedAt":"Checked on","via":"Queried through","notes":"Notes","states":{"exposed":"Public key in view","hidden":"Public key still hidden","contract":"Smart contract","unknown":"Could not decide"},"networks":{"bitcoin":"Bitcoin","ethereum":"Ethereum","solana":"Solana"},"kinds":{"p2pkh":"legacy address, starts with 1","p2sh":"address starts with 3","p2wpkh":"SegWit, starts with bc1q","p2wsh":"script SegWit, starts with bc1q","p2tr":"Taproot, starts with bc1p","evm":"Ethereum-compatible account","ed25519":"Ed25519 key"},"reasons":{"bitcoin":{"spent":"This address has already spent coins. When spending, the public key (or script) was published on the blockchain.","unspent":"This address has only received coins and never spent. Only the hash of the key appears on the blockchain.","unused":"This address has no history on the blockchain yet.","taproot":"Taproot addresses (bc1p) carry the output key inside the address itself, from creation."},"ethereum":{"nonce":"This account has already sent transactions. The public key can be recovered from the signature of any of them.","no_sends":"This account has never sent a transaction on Ethereum mainnet, so the public key has not been revealed there yet.","contract":"This address is a smart contract. Contracts have no signing key of their own, and the risk depends on whoever controls them."},"solana":{"always":"On Solana the address is the public key itself, so it has been in view since creation."},"lookup_failed":"The public lookup services did not answer, or answered something unexpected. Try again in a moment."},"meanings":{"exposed":"A large quantum computer could derive the private key from the public one. That computer does not exist today: exposed does not mean anyone can steal right now.","hidden":"The key only appears when there is a spend. Still hidden does not mean safe forever, because the next spend reveals it.","contract":"To assess the risk, look at how the contract validates signatures and who controls it.","unknown":"Y2Q could not decide. No conclusion about the address."},"extra":{"empty":"The address has no balance, so there is nothing to protect in it.","evmOtherChains":"We only look at Ethereum mainnet. If this address has sent transactions on another compatible network, such as Polygon or Base, the key is also in view.","no_checksum":"The address came all lowercase or all uppercase, without a checksum. Check that there is no typo.","learnMore":"How each network works"}},"card":{"title":"Card to share","intro":"The card does not show the address, only the network, the result and the date. It is generated in your browser and is not sent anywhere.","includeAddress":"Include the shortened address on the card","download":"Download card (PNG)","share":"Share","copy":"Copy text","copied":"Text copied.","downloaded":"Card downloaded.","shareFailed":"Could not open sharing. Download the card and send the image.","alt":"Card with the check result","footnoteLines":["Exposed does not mean anyone can steal today.","Nothing here is investment advice."],"shareText":"I checked a {network} address on Y2Q: {state}. Exposed does not mean anyone can steal today. {url}"}},"lookups":{"bitcoin":[{"name":"mempool.space","url":"https://mempool.space/api/address/{address}"},{"name":"Blockstream","url":"https://blockstream.info/api/address/{address}"}],"ethereum":[{"name":"PublicNode","url":"https://ethereum-rpc.publicnode.com"},{"name":"LlamaNodes","url":"https://eth.llamarpc.com"},{"name":"1RPC","url":"https://1rpc.io/eth"}]}}</script>
+<script type="module" src="../assets/js/main.js"></script>
+
+</body>
+</html>
