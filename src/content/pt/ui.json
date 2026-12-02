@@ -17,11 +17,12 @@
     "about": "Sobre",
     "skip": "Ir para o conteúdo",
     "switchLang": "English",
-    "switchLangLabel": "Read this page in English"
+    "switchLangLabel": "Read this page in English",
+    "clock": "Relógio"
   },
   "hero": {
-    "title": "Sua carteira já mostrou a chave pública?",
-    "lead": "Cole um endereço de Bitcoin, Ethereum ou Solana. O Y2Q diz em segundos se a chave pública dele já está à vista, sem conta e sem guardar o endereço."
+    "title": "O relógio do risco quântico para cripto",
+    "lead": "Contagem até os prazos do NIST para abandonar a criptografia usada por Bitcoin, Ethereum e Solana. É o relógio das regras, não a data do Q-Day: ninguém publicou essa data."
   },
   "checker": {
     "label": "Endereço público",
@@ -285,5 +286,19 @@
       "nov",
       "dez"
     ]
+  },
+  "clock": {
+    "aria": "Relógio: {days} dias até o fim de {year}",
+    "days": "dias",
+    "tab2030": "Fim de 2030",
+    "tab2035": "Fim de 2035",
+    "tabsLabel": "Prazo mostrado no relógio",
+    "caption": "até 31/12/{year}, em UTC",
+    "progress": "{pct}% da linha de 2026 a 2035 já passou",
+    "note": "Relógio das regras do NIST. Não é uma previsão do Q-Day."
+  },
+  "checkerHead": {
+    "title": "Sua carteira já mostrou a chave pública?",
+    "lead": "Cole um endereço de Bitcoin, Ethereum ou Solana. O Y2Q diz em segundos se a chave pública dele já está à vista, sem conta e sem guardar o endereço."
   }
 }

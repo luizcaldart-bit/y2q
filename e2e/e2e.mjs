@@ -75,6 +75,16 @@ try {
     const page = await newPage(browser, { mode: { btc: 'spent', eth: 'sent' } });
     await page.goto(BASE);
     ok(await page.locator('#checker-form').isVisible(), 'formulário aparece com JavaScript');
+    // relógio
+    const d0 = await page.locator('#clock-days').textContent();
+    const s0 = await page.locator('#clock-s').textContent();
+    await page.waitForTimeout(2200);
+    ok((await page.locator('#clock-s').textContent()) !== s0, 'relógio anda (segundos mudam)');
+    ok(/^1\.4\d\d$|^1\.5\d\d$/.test(d0 ?? ''), `relógio mostra dias até 2030 (${d0})`);
+    await page.click('#clock-tabs [data-year="2035"]');
+    ok(/^3\.\d{3}$/.test(await page.locator('#clock-days').textContent()), 'aba "Fim de 2035" troca a contagem');
+    ok((await page.getAttribute('#clock-svg', 'aria-label')).includes('2035'), 'rótulo acessível do relógio acompanha a aba');
+    await page.click('#clock-tabs [data-year="2030"]');
     await page.click('[data-example^="Token"]');
     await page.waitForSelector('.ficha');
     ok((await stateText(page)).includes('Chave pública à vista'), 'exemplo Solana: chave à vista');

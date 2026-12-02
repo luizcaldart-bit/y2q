@@ -18,9 +18,50 @@ function el(tag, cls, text) {
 const fill = (t, vars) => String(t).replace(/\{(\w+)\}/g, (_, k) => (k in vars ? vars[k] : `{${k}}`));
 const pad = (n) => String(n).padStart(2, '0');
 
-/* ---------- Contagem regressiva e régua ---------- */
+/* ---------- Relógio, contagem regressiva e régua ---------- */
+const clockEl = document.getElementById('clock-svg');
+let clockYear = 2030;
+let lastDays = null;
+const byId = (id) => document.getElementById(id);
+
+function updateClock(now) {
+  if (!clockEl) return;
+  const target = MILESTONES.find((m) => m.id === String(clockYear)).target;
+  const r = remaining(now, target);
+  const fmt = new Intl.NumberFormat(D?.locale || undefined);
+  byId('clock-days').textContent = fmt.format(r.days);
+  byId('clock-h').textContent = pad(r.hours);
+  byId('clock-m').textContent = pad(r.minutes);
+  byId('clock-s').textContent = pad(r.seconds);
+  byId('clock-sec').setAttribute('stroke-dasharray', `${(((r.seconds + 1) / 60) * 100).toFixed(3)} 100`);
+  const p = position(now);
+  byId('clock-progress').setAttribute('stroke-dasharray', `${(p * 100).toFixed(3)} 100`);
+  const a = p * Math.PI * 2;
+  byId('clock-now').setAttribute('cx', (300 + 270 * Math.sin(a)).toFixed(1));
+  byId('clock-now').setAttribute('cy', (300 - 270 * Math.cos(a)).toFixed(1));
+  if (lastDays !== r.days) {
+    lastDays = r.days;
+    clockEl.setAttribute('aria-label', fill(clockEl.dataset.aria, { days: fmt.format(r.days), year: clockYear }));
+  }
+}
+
+const tabs = byId('clock-tabs');
+if (tabs && clockEl) {
+  tabs.hidden = false;
+  const caption = byId('clock-cap');
+  const capTemplate = D?.ui?.clock?.caption;
+  tabs.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    clockYear = Number(b.dataset.year);
+    tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    if (caption && capTemplate) caption.textContent = fill(capTemplate, { year: clockYear });
+    lastDays = null;
+    updateClock(new Date());
+  }));
+}
+
 function tick() {
   const now = new Date();
+  updateClock(now);
   const fmt = new Intl.NumberFormat(D?.locale || undefined);
   document.querySelectorAll('.milestone').forEach((box) => {
     const r = remaining(now, box.dataset.target);
@@ -40,7 +81,7 @@ function tick() {
   if (line) { line.setAttribute('x1', pct); line.setAttribute('x2', pct); }
   if (text) text.setAttribute('x', pct);
 }
-if (document.querySelector('.milestone')) {
+if (document.querySelector('.milestone') || clockEl) {
   tick();
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(tick, 1000);
 }

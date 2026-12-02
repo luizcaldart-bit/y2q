@@ -6,7 +6,7 @@ import { MILESTONES, TIMELINE, remaining, position } from '../../src/assets/js/l
 
 export const FONTS = [
   'bricolage-grotesque-latin-wght-normal.woff2',
-  'source-serif-4-latin-wght-normal.woff2',
+  'unbounded-latin-wght-normal.woff2',
 ];
 
 const nf = (lang) => new Intl.NumberFormat(lang === 'pt' ? 'pt-BR' : 'en-US');
@@ -152,15 +152,100 @@ function footer(ctx) {
 
 /* ------------------------------ Home ------------------------------ */
 
+const TAU = Math.PI * 2;
+const pt = (cx, cy, r, a) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+
+/** Relógio: anel externo = linha do tempo 2026 a 2035; anel fino = segundos; centro = contagem. */
+function clockSvg(ctx, now) {
+  const { ui, lang } = ctx;
+  const c = ui.clock;
+  const C = 300;
+  const p = position(now);
+  const r2030 = remaining(now, MILESTONES[0].target);
+  const pad = (n) => String(n).padStart(2, '0');
+  const days = nf(lang).format(r2030.passed ? 0 : r2030.days);
+  const minuteTicks = Array.from({ length: 60 }, (_, i) => {
+    const a = (i / 60) * TAU;
+    const big = i % 5 === 0;
+    const [x1, y1] = pt(C, C, big ? 226 : 230, a);
+    const [x2, y2] = pt(C, C, 238, a);
+    return `<line class="clock__tick${big ? ' clock__tick--big' : ''}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+  }).join('');
+  const yearTicks = Array.from({ length: 10 }, (_, i) => {
+    const a = (i / 10) * TAU;
+    const [x1, y1] = pt(C, C, 253, a);
+    const [x2, y2] = pt(C, C, 287, a);
+    return `<line class="clock__year" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+  }).join('');
+  const [nx, ny] = pt(C, C, 270, p * TAU);
+  const [bx, by] = pt(C, C, 270, 0.5 * TAU); // fim de 2030 = metade da linha
+  const dots = [[190, 0.9, 'a'], [168, 3.1, 'b'], [150, 5.2, 'c']].map(([r, a, k]) => {
+    const [x, y] = pt(C, C, r, a);
+    return `<g class="clock__spin clock__spin--${k}"><circle class="clock__dot clock__dot--${k}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${k === 'a' ? 5 : 3.5}"/></g>`;
+  }).join('');
+  const label = fill(c.aria, { days, year: 2030 });
+  return `<svg class="clock__svg" id="clock-svg" viewBox="0 0 600 600" role="img" aria-label="${e(label)}" data-aria="${e(c.aria)}">
+<defs>
+<linearGradient id="clock-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c93ff"/><stop offset="1" stop-color="#b48cff"/></linearGradient>
+</defs>
+<circle class="clock__glow" cx="${C}" cy="${C}" r="248"/>
+<g class="clock__orbits" aria-hidden="true">
+<circle class="clock__orbit" cx="${C}" cy="${C}" r="190"/>
+<circle class="clock__orbit clock__orbit--b" cx="${C}" cy="${C}" r="168"/>
+<circle class="clock__orbit clock__orbit--c" cx="${C}" cy="${C}" r="150"/>
+${dots}
+</g>
+<g aria-hidden="true">${yearTicks}</g>
+<circle class="clock__track" cx="${C}" cy="${C}" r="270" pathLength="100"/>
+<circle class="clock__progress" id="clock-progress" cx="${C}" cy="${C}" r="270" pathLength="100" stroke-dasharray="${(p * 100).toFixed(3)} 100" transform="rotate(-90 ${C} ${C})" stroke="url(#clock-grad)"/>
+<g aria-hidden="true">${minuteTicks}</g>
+<circle class="clock__sec" id="clock-sec" cx="${C}" cy="${C}" r="214" pathLength="100" stroke-dasharray="${((r2030.seconds + 1) / 60 * 100).toFixed(3)} 100" transform="rotate(-90 ${C} ${C})"/>
+<g aria-hidden="true">
+<line class="clock__flag" x1="${C}" y1="${C + 258}" x2="${C}" y2="${C + 296}"/>
+<circle class="clock__mark" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="9"/>
+<text class="clock__flagtext" x="${C}" y="${C + 322}" text-anchor="middle">2030</text>
+<text class="clock__flagtext clock__flagtext--end" x="${C}" y="${C - 300}" text-anchor="middle">2035</text>
+<circle class="clock__now" id="clock-now" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="8"/>
+</g>
+<text class="clock__days" id="clock-days" x="${C}" y="${C + 20}" text-anchor="middle">${e(days)}</text>
+<text class="clock__unit" x="${C}" y="${C + 62}" text-anchor="middle">${e(c.days)}</text>
+<text class="clock__hms" x="${C}" y="${C + 112}" text-anchor="middle"><tspan id="clock-h">${pad(r2030.hours)}</tspan>:<tspan id="clock-m">${pad(r2030.minutes)}</tspan>:<tspan id="clock-s">${pad(r2030.seconds)}</tspan></text>
+<text class="clock__cap" id="clock-cap" x="${C}" y="${C + 146}" text-anchor="middle">${e(fill(c.caption, { year: 2030 }))}</text>
+</svg>`;
+}
+
+function heroSection(ctx, now) {
+  const { ui } = ctx;
+  const c = ui.clock;
+  const pct = Math.round(position(now) * 100);
+  return `<section class="hero" id="clock" aria-labelledby="hero-title">
+<div class="wrap hero__grid">
+<div class="hero__copy">
+<h1 id="hero-title" class="hero__title">${e(ui.hero.title)}</h1>
+<p class="hero__lead">${e(ui.hero.lead)}</p>
+<div class="clock__tabs" role="group" aria-label="${e(c.tabsLabel)}" hidden id="clock-tabs">
+<button type="button" class="chip" data-year="2030" aria-pressed="true">${e(c.tab2030)}</button>
+<button type="button" class="chip" data-year="2035" aria-pressed="false">${e(c.tab2035)}</button>
+</div>
+<p class="hero__note">${e(c.note)} <span id="clock-pct">${e(fill(c.progress, { pct }))}</span></p>
+<p class="hero__go"><a class="btn btn--primary" href="#checker">${e(ui.nav.checker)}</a></p>
+</div>
+<div class="clock">
+${clockSvg(ctx, now)}
+</div>
+</div>
+</section>`;
+}
+
 function checkerSection(ctx) {
   const { ui, root } = ctx;
   const c = ui.checker;
   const priv = href(root, langHome(ctx) + ui.pages.privacy.slug + '/');
-  return `<section class="hero" id="checker" aria-labelledby="hero-title">
+  return `<section class="section section--checker" id="checker" aria-labelledby="checker-title">
 <div class="wrap">
-<h1 id="hero-title" class="hero__title">${e(ui.hero.title)}</h1>
-<p class="hero__lead">${e(ui.hero.lead)}</p>
-<form id="checker-form" class="checker" novalidate hidden>
+<h2 id="checker-title" class="section__title">${e(ui.checkerHead.title)}</h2>
+<p class="section__lead">${e(ui.checkerHead.lead)}</p>
+<form id="checker-form" class="checker panel" novalidate hidden>
 <label class="checker__label" for="addr">${e(c.label)}</label>
 <div class="checker__field">
 <input id="addr" name="addr" type="text" class="checker__input" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${e(c.placeholder)}" aria-describedby="addr-error addr-hint" aria-invalid="false">
@@ -358,7 +443,7 @@ ${p.items.map((i) => `<li><strong>${e(i.t)}.</strong> ${e(i.x)}</li>`).join('\n'
 }
 
 export function homeBody(ctx, signals, now) {
-  return [checkerSection(ctx), deadlinesSection(ctx, now), signalsSection(ctx, signals), explainersSection(ctx), principlesSection(ctx)].join('\n');
+  return [heroSection(ctx, now), checkerSection(ctx), deadlinesSection(ctx, now), signalsSection(ctx, signals), explainersSection(ctx), principlesSection(ctx)].join('\n');
 }
 
 /* ---------------------------- Outras páginas ---------------------------- */

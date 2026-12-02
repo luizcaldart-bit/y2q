@@ -106,7 +106,7 @@ export function build({ root = ROOT, out = join(ROOT, 'docs'), now = process.env
           locale: u.locale,
           siteUrl: cfg.siteUrl + pg.path,
           explainerPath: n2 ? u.pages.explainersDir + '/' + n2.slug + '/' : '',
-          ui: { checker: u.checker, result: u.result, card: u.card },
+          ui: { checker: u.checker, result: u.result, card: u.card, clock: u.clock },
           lookups: cfg.lookups,
         });
         body = T.homeBody(ctx, data.signals, nowDate);

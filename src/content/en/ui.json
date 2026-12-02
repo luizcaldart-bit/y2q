@@ -17,11 +17,12 @@
     "about": "About",
     "skip": "Skip to content",
     "switchLang": "Português",
-    "switchLangLabel": "Ler esta página em português"
+    "switchLangLabel": "Ler esta página em português",
+    "clock": "Clock"
   },
   "hero": {
-    "title": "Has your wallet shown its public key yet?",
-    "lead": "Paste a Bitcoin, Ethereum or Solana address. Y2Q tells you in seconds whether its public key is already in view, with no account and without storing the address."
+    "title": "The quantum-risk clock for crypto",
+    "lead": "A countdown to the NIST deadlines to move off the cryptography used by Bitcoin, Ethereum and Solana. It is the rules clock, not the Q-Day date: nobody has published that date."
   },
   "checker": {
     "label": "Public address",
@@ -285,5 +286,19 @@
       "Nov",
       "Dec"
     ]
+  },
+  "clock": {
+    "aria": "Clock: {days} days until the end of {year}",
+    "days": "days",
+    "tab2030": "End of 2030",
+    "tab2035": "End of 2035",
+    "tabsLabel": "Deadline shown on the clock",
+    "caption": "until Dec 31, {year}, UTC",
+    "progress": "{pct}% of the 2026 to 2035 line has passed",
+    "note": "The NIST rules clock. Not a Q-Day forecast."
+  },
+  "checkerHead": {
+    "title": "Has your wallet shown its public key yet?",
+    "lead": "Paste a Bitcoin, Ethereum or Solana address. Y2Q tells you in seconds whether its public key is already in view, with no account and without storing the address."
   }
 }

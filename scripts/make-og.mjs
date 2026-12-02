@@ -9,18 +9,23 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const font = (f) => pathToFileURL(join(root, 'src/assets/fonts', f)).href;
 const html = `<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:U;src:url(${font('unbounded-latin-wght-normal.woff2')});font-weight:200 900}
 @font-face{font-family:B;src:url(${font('bricolage-grotesque-latin-wght-normal.woff2')});font-weight:200 800}
-@font-face{font-family:S;src:url(${font('source-serif-4-latin-wght-normal.woff2')});font-weight:200 900}
-*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:#f4f6fa;color:#121722;font-family:B;position:relative;overflow:hidden}
-.mark{position:absolute;left:80px;top:70px;font-size:120px;font-weight:800;letter-spacing:-.04em;line-height:1;padding:0 18px;background:linear-gradient(transparent 62%,#ffe14d 62%,#ffe14d 92%,transparent 92%)}
-h1{position:absolute;left:80px;top:210px;margin:0;width:900px;font-size:76px;line-height:1.03;letter-spacing:-.035em;font-weight:800}
-p{position:absolute;left:80px;top:395px;margin:0;width:860px;font-family:S;font-size:28px;line-height:1.4;color:#3f4757}
-.rule{position:absolute;left:80px;right:80px;bottom:62px;height:6px;background:#c3cad7}.done{position:absolute;left:80px;width:110px;bottom:62px;height:6px;background:#1f34c9}
-.f{position:absolute;bottom:92px;font-size:22px;font-weight:700}.a{left:596px}.b{right:80px}
-.t{position:absolute;bottom:56px;width:3px;height:18px;background:#121722}.ta{left:640px}.tb{right:80px}
-</style><div class="mark">Y2Q</div><h1>Sua carteira já mostrou a chave pública?</h1>
-<p>Fatos com data e fonte sobre o risco quântico para cripto, e um verificador de endereços. Sem conta, sem cookies.</p>
-<div class="rule"></div><div class="done"></div><div class="f a">2030</div><div class="f b">2035</div><div class="t ta"></div><div class="t tb"></div>`;
+*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;background:radial-gradient(700px 500px at 82% 20%,rgba(124,147,255,.28),transparent 70%),#060912;color:#eaf0ff;font-family:B;position:relative;overflow:hidden}
+h1{position:absolute;left:70px;top:150px;margin:0;width:640px;font-family:U;font-size:66px;line-height:1.06;letter-spacing:-.04em;font-weight:800}
+p{position:absolute;left:70px;top:470px;margin:0;width:600px;font-size:28px;line-height:1.4;color:#bac5e3}
+.m{position:absolute;left:70px;top:60px;font-family:U;font-weight:800;font-size:40px;letter-spacing:-.02em}.m i{display:inline-block;width:16px;height:16px;border-radius:50%;background:#ffe14d;margin-left:8px;box-shadow:0 0 20px #ffe14d}
+svg{position:absolute;right:50px;top:50px}
+</style><div class="m">Y2Q<i></i></div><h1>O relógio do risco quântico para cripto</h1>
+<p>Prazos do NIST, painel de sinais e verificador de endereços. Sem conta, sem cookies.</p>
+<svg width="500" height="500" viewBox="0 0 600 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c93ff"/><stop offset="1" stop-color="#b48cff"/></linearGradient></defs>
+<circle cx="300" cy="300" r="270" fill="none" stroke="#243050" stroke-width="12"/>
+<circle cx="300" cy="300" r="270" fill="none" stroke="url(#g)" stroke-width="12" pathLength="100" stroke-dasharray="9 100" transform="rotate(-90 300 300)"/>
+<circle cx="300" cy="300" r="214" fill="none" stroke="#ffe14d" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="62 100" transform="rotate(-90 300 300)"/>
+<circle cx="300" cy="300" r="190" fill="none" stroke="#243050" stroke-width="1.5" stroke-dasharray="2 7"/>
+<text x="300" y="338" text-anchor="middle" fill="#eaf0ff" font-family="U" font-weight="800" font-size="110" letter-spacing="-4">Y2Q</text>
+<circle cx="300" cy="570" r="9" fill="#060912" stroke="#ffe14d" stroke-width="4"/>
+<text x="300" y="596" text-anchor="middle" fill="#ffe14d" font-family="U" font-weight="700" font-size="22">2030</text></svg>`;
 const dir = mkdtempSync(join(tmpdir(), 'og-'));
 const file = join(dir, 'og.html');
 writeFileSync(file, html);
